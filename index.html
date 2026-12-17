@@ -60,122 +60,101 @@
 <body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
 
   <!-- Top Civic / Newsroom Header -->
-  <header class="bg-slate-900 text-white border-b-4 border-red-700 sticky top-0 z-30 shadow-lg">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+  <header class="bg-slate-900 text-white border-b-4 border-red-700 sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-2 sm:py-3.5">
+      <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-amber-400">
-            <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
-            <span class="truncate">20th Congress &bull; Impeachment Court &bull; Dec 17, 2026</span>
+          <div class="flex items-center gap-1.5 text-[9px] sm:text-xs font-semibold uppercase tracking-wider text-amber-400">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+            <span class="truncate">20th Congress &bull; Dec 17, 2026</span>
           </div>
-          <h1 class="text-base sm:text-2xl font-extrabold tracking-tight mt-0.5 leading-snug">
-            Sara Duterte Impeachment Trial Vote Calculator
+          <h1 class="text-sm sm:text-xl font-extrabold tracking-tight truncate">
+            Sara Duterte Impeachment Vote Calculator
           </h1>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0">
           <button
             id="copyTallyBtn"
             type="button"
-            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 transition cursor-pointer"
+            class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 transition cursor-pointer"
           >
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-            </svg>
-            <span>Share Tally</span>
+            <span>Share</span>
           </button>
           <button
             id="resetBtn"
             type="button"
-            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-red-700 hover:bg-red-600 text-white transition cursor-pointer shadow-sm"
+            class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-red-700 hover:bg-red-600 text-white transition cursor-pointer"
           >
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-            </svg>
             <span>Reset</span>
           </button>
         </div>
       </div>
 
-      <!-- Live Vote Line Counter & Verdict Banner -->
-      <div class="mt-3 sm:mt-4 bg-slate-800/90 border border-slate-700 rounded-xl p-2.5 sm:p-4">
-        <!-- Dynamic Verdict Banner -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 mb-2.5 sm:mb-3">
-          <div id="verdictBanner" class="inline-flex items-center justify-center sm:justify-start gap-2 px-2.5 py-1 rounded-md text-[11px] sm:text-sm font-bold uppercase tracking-wide bg-slate-700 text-slate-100 border border-slate-600 text-center sm:text-left">
-            Trial in Progress &mdash; 14 Votes Needed to Convict
+      <!-- Compact Live Vote Line Counter -->
+      <div class="mt-1.5 sm:mt-2.5 bg-slate-800/95 border border-slate-700 rounded-lg px-2 py-1.5 sm:p-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <div id="verdictBanner" class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-700 text-slate-100 truncate">
+            14 Needed to Convict
           </div>
-          <div class="text-[11px] sm:text-xs text-slate-300 font-medium text-center sm:text-right">
-            <span id="votesCastLabel">0</span> of <span class="text-white font-bold">20</span> eligible voted &bull; <span class="text-slate-400">4 excluded</span>
+          <div class="text-[10px] sm:text-xs text-slate-300 font-semibold tabular-nums shrink-0">
+            <span id="votesCastLabel">0</span>/20
           </div>
         </div>
 
         <!-- Stacked Horizontal Vote Bar (Left: Convict, Center: Abstain, Right: Acquit) -->
-        <div class="relative pt-5 pb-0.5 sm:pb-1">
+        <div class="relative pt-2.5">
           <!-- 14-vote Threshold Marker (14 / 20 = 70%) -->
           <div
             class="absolute top-0 bottom-0 z-20 pointer-events-none flex flex-col items-center"
             style="left: 70%; transform: translateX(-50%);"
           >
-            <div class="whitespace-nowrap text-[9px] sm:text-xs font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-1.5 sm:px-2 py-0.5 rounded shadow">
-              14 to Convict
+            <div class="whitespace-nowrap text-[8px] font-extrabold uppercase bg-amber-400 text-slate-950 px-1 rounded leading-tight">
+              14
             </div>
-            <div class="w-0.5 flex-1 bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.9)]"></div>
+            <div class="w-0.5 flex-1 bg-amber-400"></div>
           </div>
 
-          <!-- Bar Track -->
-          <div class="w-full h-6 sm:h-8 bg-slate-700/90 rounded-lg overflow-hidden flex shadow-inner border border-slate-600">
-            <!-- Left: Convict (Crimson/Red) -->
+          <div class="w-full h-3 sm:h-4 bg-slate-700 rounded overflow-hidden flex border border-slate-600">
             <div
               id="barConvict"
-              class="bar-segment h-full bg-red-600 flex items-center justify-center text-[11px] sm:text-xs font-extrabold text-white overflow-hidden"
+              class="bar-segment h-full bg-red-600 flex items-center justify-center text-[9px] font-extrabold text-white overflow-hidden"
               style="width: 0%"
               title="Convict"
             ></div>
-
-            <!-- Spacer / Undecided left-side pushes Abstain to center -->
             <div id="barGapLeft" class="bar-segment h-full bg-transparent"></div>
-
-            <!-- Center: Abstain (Amber/Gray) -->
             <div
               id="barAbstain"
-              class="bar-segment h-full bg-amber-500 flex items-center justify-center text-[11px] sm:text-xs font-extrabold text-slate-950 overflow-hidden"
+              class="bar-segment h-full bg-amber-500 flex items-center justify-center text-[9px] font-extrabold text-slate-950 overflow-hidden"
               style="width: 0%"
               title="Abstain"
             ></div>
-
-            <!-- Spacer / Undecided right-side pushes Acquit to right -->
             <div id="barGapRight" class="bar-segment h-full bg-transparent"></div>
-
-            <!-- Right: Acquit (Navy/Blue) -->
             <div
               id="barAcquit"
-              class="bar-segment h-full bg-blue-600 flex items-center justify-center text-[11px] sm:text-xs font-extrabold text-white overflow-hidden"
+              class="bar-segment h-full bg-blue-600 flex items-center justify-center text-[9px] font-extrabold text-white overflow-hidden"
               style="width: 0%"
               title="Acquit"
             ></div>
           </div>
         </div>
 
-        <!-- Numeric Counters Grid: compact 5-col on mobile & desktop -->
-        <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mt-2.5 sm:mt-3 text-center">
-          <div class="bg-red-950/60 border border-red-700/60 rounded-lg px-1 sm:px-2 py-1 sm:py-1.5">
-            <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide text-red-300 truncate">Convict</div>
-            <div id="countConvict" class="text-lg sm:text-2xl font-black text-red-400 leading-tight">0</div>
+        <!-- Compact 4-Pill Counter Strip -->
+        <div class="grid grid-cols-4 gap-1 sm:gap-1.5 mt-1.5 text-center tabular-nums">
+          <div class="bg-red-950/60 border border-red-700/50 rounded px-1 py-0.5 flex items-center justify-between sm:justify-center sm:gap-1.5">
+            <span class="text-[9px] sm:text-[10px] font-bold uppercase text-red-300">Conv</span>
+            <span id="countConvict" class="text-xs sm:text-sm font-black text-red-400 leading-none">0</span>
           </div>
-          <div class="bg-amber-950/50 border border-amber-600/50 rounded-lg px-1 sm:px-2 py-1 sm:py-1.5">
-            <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide text-amber-300 truncate">Abstain</div>
-            <div id="countAbstain" class="text-lg sm:text-2xl font-black text-amber-400 leading-tight">0</div>
+          <div class="bg-amber-950/50 border border-amber-600/40 rounded px-1 py-0.5 flex items-center justify-between sm:justify-center sm:gap-1.5">
+            <span class="text-[9px] sm:text-[10px] font-bold uppercase text-amber-300">Abst</span>
+            <span id="countAbstain" class="text-xs sm:text-sm font-black text-amber-400 leading-none">0</span>
           </div>
-          <div class="bg-blue-950/60 border border-blue-700/60 rounded-lg px-1 sm:px-2 py-1 sm:py-1.5">
-            <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide text-blue-300 truncate">Acquit</div>
-            <div id="countAcquit" class="text-lg sm:text-2xl font-black text-blue-400 leading-tight">0</div>
+          <div class="bg-blue-950/60 border border-blue-700/50 rounded px-1 py-0.5 flex items-center justify-between sm:justify-center sm:gap-1.5">
+            <span class="text-[9px] sm:text-[10px] font-bold uppercase text-blue-300">Acq</span>
+            <span id="countAcquit" class="text-xs sm:text-sm font-black text-blue-400 leading-none">0</span>
           </div>
-          <div class="bg-slate-700/60 border border-slate-500/60 rounded-lg px-1 sm:px-2 py-1 sm:py-1.5">
-            <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-300 truncate">Pending</div>
-            <div id="countUndecided" class="text-lg sm:text-2xl font-black text-white leading-tight">20</div>
-          </div>
-          <div class="bg-slate-900/70 border border-dashed border-red-500/60 rounded-lg px-1 sm:px-2 py-1 sm:py-1.5">
-            <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-400 truncate">Excluded</div>
-            <div id="countExcluded" class="text-lg sm:text-2xl font-black text-slate-400 leading-tight">4</div>
+          <div class="bg-slate-700/60 border border-slate-500/50 rounded px-1 py-0.5 flex items-center justify-between sm:justify-center sm:gap-1.5">
+            <span class="text-[9px] sm:text-[10px] font-bold uppercase text-slate-300">Left</span>
+            <span id="countUndecided" class="text-xs sm:text-sm font-black text-white leading-none">20</span>
           </div>
         </div>
       </div>
@@ -183,24 +162,24 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1">
+  <main class="max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-6 flex-1">
     <!-- Quick Instructions Legend -->
-    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
-      <div class="text-xs sm:text-sm text-slate-700">
-        <span class="font-bold text-slate-900">How to vote:</span> Tap any eligible senator's card (sorted alphabetically by last name):
+    <div class="bg-white border border-slate-200 rounded-xl p-2.5 sm:p-4 mb-3 sm:mb-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="text-[11px] sm:text-sm text-slate-700">
+        <span class="font-bold text-slate-900">Tap card:</span> Senators listed in Chronological Order to Read their Verdict:
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold">
-        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-red-100 text-red-800 border border-red-300">
-          <span class="w-2 h-2 rounded-full bg-red-600"></span> 1st: Convict
+      <div class="flex flex-wrap items-center gap-1 sm:gap-2 text-[10px] sm:text-xs font-bold">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> 1x: Convict
         </span>
-        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-300">
-          <span class="w-2 h-2 rounded-full bg-blue-600"></span> 2nd: Acquit
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> 2x: Acquit
         </span>
-        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
-          <span class="w-2 h-2 rounded-full bg-amber-500"></span> 3rd: Abstain
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> 3x: Abstain
         </span>
-        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
-          4th: Reset
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+          4x: Reset
         </span>
       </div>
     </div>
@@ -216,11 +195,7 @@
     <!-- Footer Note -->
     <footer class="mt-8 pt-4 border-t border-slate-200 text-center text-xs text-slate-500 space-y-1">
       <p>
-        Portraits are fetched dynamically from the
-        <a href="https://en.wikipedia.org/api/rest_v1/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-700">Wikipedia REST API</a>
-        and
-        <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-700">Wikimedia Commons</a>
-        with automatic silhouette/initials fallback when unavailable.
+        Portraits query Wikidata, Wikipedia, Wikimedia Commons, and open search/avatar sources with automatic fallback if a host blocks requests.
       </p>
       <p>
         20th Congress of the Philippines &bull; Conviction threshold is 2/3 of the 20 eligible senator-judges (14 votes).
@@ -237,31 +212,31 @@
   <script>
     /**
      * Accurate 20th Congress Philippine Senate Roster (24 Senators)
-     * - 20 Eligible Senator-Judges
+     * - 20 Eligible Senator-Judges (A-Z by last name, SP Gatchalian last)
      * - 4 Excluded by the Senate Impeachment Court on Dec 17, 2026
      */
     const SENATORS = [
       // Eligible (20)
-      { id: 1, name: 'Bam Aquino', party: 'KANP', wiki: 'Bam_Aquino', excluded: false },
-      { id: 2, name: 'Alan Peter Cayetano', party: 'Independent', wiki: 'Alan_Peter_Cayetano', excluded: false },
-      { id: 3, name: 'Pia Cayetano', party: 'Nacionalista', wiki: 'Pia_Cayetano', excluded: false },
-      { id: 4, name: 'JV Ejercito', party: 'NPC', wiki: 'JV_Ejercito', excluded: false },
-      { id: 5, name: 'Francis Escudero', party: 'NPC', wiki: 'Francis_Escudero', excluded: false },
-      { id: 6, name: 'Win Gatchalian', party: 'NPC', wiki: 'Win_Gatchalian', excluded: false },
-      { id: 7, name: 'Bong Go', party: 'PDP–Laban', wiki: 'Bong_Go', excluded: false },
-      { id: 8, name: 'Risa Hontiveros', party: 'Akbayan', wiki: 'Risa_Hontiveros', excluded: false },
-      { id: 9, name: 'Panfilo Lacson', party: 'Independent', wiki: 'Panfilo_Lacson', excluded: false },
-      { id: 10, name: 'Lito Lapid', party: 'NPC', wiki: 'Lito_Lapid', excluded: false },
-      { id: 11, name: 'Imee Marcos', party: 'Nacionalista', wiki: 'Imee_Marcos', excluded: false },
-      { id: 12, name: 'Robin Padilla', party: 'PDP–Laban', wiki: 'Robin_Padilla', excluded: false },
-      { id: 13, name: 'Kiko Pangilinan', party: 'Liberal', wiki: 'Francis_Pangilinan', excluded: false },
-      { id: 14, name: 'Tito Sotto', party: 'NPC', wiki: 'Tito_Sotto', excluded: false },
-      { id: 15, name: 'Erwin Tulfo', party: 'Lakas', wiki: 'Erwin_Tulfo', excluded: false },
-      { id: 16, name: 'Raffy Tulfo', party: 'Independent', wiki: 'Raffy_Tulfo', excluded: false },
-      { id: 17, name: 'Joel Villanueva', party: 'Independent', wiki: 'Joel_Villanueva', excluded: false },
-      { id: 18, name: 'Camille Villar', party: 'Nacionalista', wiki: 'Camille_Villar', excluded: false },
-      { id: 19, name: 'Mark Villar', party: 'Nacionalista', wiki: 'Mark_Villar', excluded: false },
-      { id: 20, name: 'Juan Miguel Zubiri', party: 'Independent', wiki: 'Juan_Miguel_Zubiri', excluded: false },
+      { id: 1, name: 'Bam Aquino', party: 'KANP', wiki: 'Bam_Aquino', commonsFile: 'Paolo Benigno "Bam" Aquino IV, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 2, name: 'Alan Peter Cayetano', party: 'Independent', wiki: 'Alan_Peter_Cayetano', commonsFile: 'Alan Peter S. Cayetano, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 3, name: 'Pia Cayetano', party: 'Nacionalista', wiki: 'Pia_Cayetano', commonsFile: 'Pia S. Cayetano, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 4, name: 'JV Ejercito', party: 'NPC', wiki: 'JV_Ejercito', commonsFile: 'Joseph Victor "JV" G. Ejercito, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 5, name: 'Francis Escudero', party: 'NPC', wiki: 'Francis_Escudero', commonsFile: 'Francis "Chiz" G. Escudero, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 6, name: 'Bong Go', party: 'PDP–Laban', wiki: 'Bong_Go', commonsFile: 'Christopher Lawrence T. Go, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 7, name: 'Risa Hontiveros', party: 'Akbayan', wiki: 'Risa_Hontiveros', commonsFile: 'Risa Hontiveros, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 8, name: 'Panfilo Lacson', party: 'Independent', wiki: 'Panfilo_Lacson', commonsFile: 'Panfilo "Ping" M. Lacson, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 9, name: 'Lito Lapid', party: 'NPC', wiki: 'Lito_Lapid', commonsFile: 'Manuel "Lito" M. Lapid, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 10, name: 'Imee Marcos', party: 'Nacionalista', wiki: 'Imee_Marcos', commonsFile: 'Imee R. Marcos, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 11, name: 'Robin Padilla', party: 'PDP–Laban', wiki: 'Robin_Padilla', commonsFile: 'Robinhood C. Padilla, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 12, name: 'Kiko Pangilinan', party: 'Liberal', wiki: 'Francis_Pangilinan', commonsFile: 'Francis "Kiko" Pangilinan, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 13, name: 'Tito Sotto', party: 'NPC', wiki: 'Tito_Sotto', commonsFile: 'Vicente C. Sotto III, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 14, name: 'Erwin Tulfo', party: 'Lakas', wiki: 'Erwin_Tulfo', commonsFile: 'Erwin T. Tulfo, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 15, name: 'Raffy Tulfo', party: 'Independent', wiki: 'Raffy_Tulfo', commonsFile: 'Raffy T. Tulfo, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 16, name: 'Joel Villanueva', party: 'Independent', wiki: 'Joel_Villanueva', commonsFile: 'Joel Villanueva, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 17, name: 'Camille Villar', party: 'Nacionalista', wiki: 'Camille_Villar', commonsFile: 'Camille A. Villar, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 18, name: 'Mark Villar', party: 'Nacionalista', wiki: 'Mark_Villar', commonsFile: 'Mark A. Villar, Senate portrait 2025.png', lastVote: false, excluded: false },
+      { id: 19, name: 'Juan Miguel Zubiri', party: 'Independent', wiki: 'Juan_Miguel_Zubiri', commonsFile: '', lastVote: false, excluded: false },
+      { id: 20, name: 'Win Gatchalian (SP)', party: 'NPC', wiki: 'Win_Gatchalian', commonsFile: 'Win Gatchalian, Senate portrait 2025.png', lastVote: true, excluded: false },
 
       // Excluded (4)
       {
@@ -269,6 +244,7 @@
         name: 'Ronald "Bato" dela Rosa',
         party: 'PDP–Laban',
         wiki: 'Ronald_dela_Rosa',
+        commonsFile: 'Ronald "Bato" M. dela Rosa, Senate portrait 2025.png',
         excluded: true,
         reason: 'Excluded (In hiding / ICC warrant)'
       },
@@ -277,6 +253,7 @@
         name: 'Jinggoy Estrada',
         party: 'PMP',
         wiki: 'Jinggoy_Estrada',
+        commonsFile: 'Jinggoy Ejercito Estrada, Senate portrait 2025.png',
         excluded: true,
         reason: 'Excluded (Detained)'
       },
@@ -285,6 +262,7 @@
         name: 'Loren Legarda',
         party: 'NPC',
         wiki: 'Loren_Legarda',
+        commonsFile: 'Loren Legarda, Senate portrait 2025.png',
         excluded: true,
         reason: 'Excluded (Medical leave abroad)'
       },
@@ -293,6 +271,7 @@
         name: 'Rodante Marcoleta',
         party: 'Independent',
         wiki: 'Rodante_Marcoleta',
+        commonsFile: 'Rodante D. Marcoleta, Senate portrait 2025.png',
         excluded: true,
         reason: 'Excluded (Detained)'
       }
@@ -320,18 +299,23 @@
 
     // Helper: Sort key by last name (handles "dela Rosa", etc.)
     function getLastNameKey(name) {
-      const cleaned = name.replace(/["']/g, '').trim();
+      const cleaned = name.replace(/\(SP\)/gi, '').replace(/["']/g, '').trim();
       const parts = cleaned.split(/\s+/);
       // Keep compound surname prefixes like "dela" attached
       if (parts.length >= 2 && parts[parts.length - 2].toLowerCase() === 'dela') {
-        return parts.slice(-2).join(' ').toLowerCase();
+        return `${parts[parts.length - 2]} ${parts[parts.length - 1]}`.toLowerCase();
       }
-      return parts[parts.length - 1].toLowerCase();
+      return (parts[parts.length - 1] || '').toLowerCase();
     }
 
-    // Sort senators: 20 eligible alphabetically by last name first, then 4 excluded alphabetically
+    // Sort senators:
+    // 1. Eligible A-Z by last name, with SP Gatchalian last among eligible
+    // 2. Excluded A-Z by last name at the end
     SENATORS.sort((a, b) => {
       if (a.excluded !== b.excluded) return a.excluded ? 1 : -1;
+      if (!a.excluded && !b.excluded && a.lastVote !== b.lastVote) {
+        return a.lastVote ? 1 : -1;
+      }
       const cmp = getLastNameKey(a.name).localeCompare(getLastNameKey(b.name));
       return cmp !== 0 ? cmp : a.name.localeCompare(b.name);
     });
@@ -569,40 +553,65 @@
 
       // Update dynamic verdict banner
       const banner = document.getElementById('verdictBanner');
-      banner.className = 'inline-flex items-center justify-center sm:justify-start gap-2 px-2.5 py-1 rounded-md text-[11px] sm:text-sm font-bold uppercase tracking-wide border text-center sm:text-left';
+      banner.className = 'text-[10px] sm:text-xs font-extrabold uppercase tracking-wide px-2 py-0.5 rounded truncate';
 
       if (convict >= CONVICTION_THRESHOLD) {
-        banner.classList.add('bg-red-700', 'text-white', 'border-red-400');
-        banner.textContent = `CONVICTION REACHED — ${convict} of ${CONVICTION_THRESHOLD} Needed`;
+        banner.classList.add('bg-red-700', 'text-white');
+        banner.textContent = `CONVICTED (${convict}/${CONVICTION_THRESHOLD})`;
       } else if (convict + undecided < CONVICTION_THRESHOLD) {
-        banner.classList.add('bg-blue-700', 'text-white', 'border-blue-400');
-        banner.textContent = `ACQUITTED — Max Possible Convict Votes: ${convict + undecided}`;
+        banner.classList.add('bg-blue-700', 'text-white');
+        banner.textContent = `ACQUITTED (Max ${convict + undecided})`;
       } else {
         const needed = CONVICTION_THRESHOLD - convict;
-        banner.classList.add('bg-slate-700', 'text-slate-100', 'border-slate-600');
-        banner.textContent = `Trial in Progress — ${needed} More Vote${needed === 1 ? '' : 's'} Needed to Convict`;
+        banner.classList.add('bg-slate-700', 'text-slate-100');
+        banner.textContent = `${needed} More Needed to Convict`;
       }
     }
 
-    // Fetch official portraits online via multiple databases:
-    // 1. Wikipedia REST API (summary endpoint)
-    // 2. MediaWiki PageImages API (fallback for higher-res / alternate thumbnails)
+    // Fetch official portraits online across multiple sources:
+    // 1. Direct 20th Congress Commons portrait via Special:FilePath + Commons imageinfo API
+    // 2. Wikipedia REST API summary thumbnail
+    // 3. Wikipedia MediaWiki PageImages API
+    // 4. Wikidata P18 image property
+    // 5. Generated badge portrait via ui-avatars.com if external encyclopedias are unreachable
     async function fetchPortrait(senator) {
       const container = document.getElementById(`portrait-container-${senator.id}`);
       if (!container) return;
+
+      const cleanName = senator.name.replace(/\(SP\)/gi, '').replace(/["']/g, '').trim();
 
       const tryLoadImage = (src) => new Promise((resolve, reject) => {
         if (!src) return reject(new Error('No src'));
         const img = new Image();
         img.src = src;
-        img.alt = senator.name;
+        img.alt = cleanName;
         img.loading = 'lazy';
         img.className = 'w-full h-full object-cover object-top';
         img.onload = () => resolve(img);
         img.onerror = () => reject(new Error('Image failed to load'));
       });
 
-      // Source 1: Wikipedia REST API
+      // Source 1: 20th Congress official portrait filename on Wikimedia Commons
+      if (senator.commonsFile) {
+        try {
+          const commonsApiUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent('File:' + senator.commonsFile)}&prop=imageinfo&iiprop=url&iiurlwidth=480&format=json&origin=*`;
+          const cResp = await fetch(commonsApiUrl);
+          if (cResp.ok) {
+            const cData = await cResp.json();
+            const pages = cData.query && cData.query.pages ? Object.values(cData.query.pages) : [];
+            const info = pages[0] && pages[0].imageinfo && pages[0].imageinfo[0];
+            const candidateUrl = (info && (info.thumburl || info.url)) || `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(senator.commonsFile)}?width=480`;
+            const img = await tryLoadImage(candidateUrl);
+            container.innerHTML = '';
+            container.appendChild(img);
+            return;
+          }
+        } catch (err) {
+          // Try next source
+        }
+      }
+
+      // Source 2: Wikipedia REST API
       try {
         const restUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(senator.wiki)}`;
         const response = await fetch(restUrl);
@@ -617,10 +626,10 @@
           }
         }
       } catch (err) {
-        // Proceed to Source 2
+        // Try next source
       }
 
-      // Source 2: Wikipedia MediaWiki PageImages API (CORS enabled with origin=*)
+      // Source 3: MediaWiki PageImages API
       try {
         const mwUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(senator.wiki)}&prop=pageimages&format=json&pithumbsize=500&origin=*`;
         const response = await fetch(mwUrl);
@@ -636,7 +645,39 @@
           }
         }
       } catch (err) {
-        // Keep clean fallback silhouette on error
+        // Try next source
+      }
+
+      // Source 4: Wikidata via Wikipedia page title -> P18 image
+      try {
+        const wdSearchUrl = `https://www.wikidata.org/w/api.php?action=wbgetentities&sites=enwiki&titles=${encodeURIComponent(senator.wiki)}&props=claims&format=json&origin=*`;
+        const wdResp = await fetch(wdSearchUrl);
+        if (wdResp.ok) {
+          const wdData = await wdResp.json();
+          const entities = wdData.entities ? Object.values(wdData.entities) : [];
+          const p18 = entities[0]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+          if (p18) {
+            const commonsFileUrl = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p18)}?width=480`;
+            const img = await tryLoadImage(commonsFileUrl);
+            container.innerHTML = '';
+            container.appendChild(img);
+            return;
+          }
+        }
+      } catch (err) {
+        // Try next source
+      }
+
+      // Source 5: Generated badge portrait via ui-avatars.com if external encyclopedias are unreachable
+      try {
+        const bgHex = senator.excluded ? 'cbd5e1' : '1e293b';
+        const fgHex = senator.excluded ? '475569' : 'f8fafc';
+        const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(cleanName)}&size=400&background=${bgHex}&color=${fgHex}&bold=true`;
+        const img = await tryLoadImage(avatarUrl);
+        container.innerHTML = '';
+        container.appendChild(img);
+      } catch (err) {
+        // Keep built-in SVG fallback
       }
     }
 
