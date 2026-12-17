@@ -61,72 +61,72 @@
 
   <!-- Top Civic / Newsroom Header -->
   <header class="bg-slate-900 text-white border-b-4 border-red-700 sticky top-0 z-30 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-amber-400">
-            <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-            20th Congress &bull; Senate Impeachment Court &bull; Dec 17, 2026
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-amber-400">
+            <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+            <span class="truncate">20th Congress &bull; Impeachment Court &bull; Dec 17, 2026</span>
           </div>
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">
+          <h1 class="text-base sm:text-2xl font-extrabold tracking-tight mt-0.5 leading-snug">
             Sara Duterte Impeachment Trial Vote Calculator
           </h1>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <button
             id="copyTallyBtn"
             type="button"
-            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 transition cursor-pointer"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 transition cursor-pointer"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
             </svg>
-            Share / Copy Tally
+            <span>Share Tally</span>
           </button>
           <button
             id="resetBtn"
             type="button"
-            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-red-700 hover:bg-red-600 text-white transition cursor-pointer shadow-sm"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-red-700 hover:bg-red-600 text-white transition cursor-pointer shadow-sm"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
             </svg>
-            Reset All Votes
+            <span>Reset</span>
           </button>
         </div>
       </div>
 
       <!-- Live Vote Line Counter & Verdict Banner -->
-      <div class="mt-4 bg-slate-800/90 border border-slate-700 rounded-xl p-3 sm:p-4">
+      <div class="mt-3 sm:mt-4 bg-slate-800/90 border border-slate-700 rounded-xl p-2.5 sm:p-4">
         <!-- Dynamic Verdict Banner -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-          <div id="verdictBanner" class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs sm:text-sm font-bold uppercase tracking-wide bg-slate-700 text-slate-100 border border-slate-600">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 mb-2.5 sm:mb-3">
+          <div id="verdictBanner" class="inline-flex items-center justify-center sm:justify-start gap-2 px-2.5 py-1 rounded-md text-[11px] sm:text-sm font-bold uppercase tracking-wide bg-slate-700 text-slate-100 border border-slate-600 text-center sm:text-left">
             Trial in Progress &mdash; 14 Votes Needed to Convict
           </div>
-          <div class="text-xs text-slate-300 font-medium">
-            <span id="votesCastLabel">0</span> of <span class="text-white font-bold">20</span> eligible senator-judges voted &bull; <span class="text-slate-400">4 excluded</span>
+          <div class="text-[11px] sm:text-xs text-slate-300 font-medium text-center sm:text-right">
+            <span id="votesCastLabel">0</span> of <span class="text-white font-bold">20</span> eligible voted &bull; <span class="text-slate-400">4 excluded</span>
           </div>
         </div>
 
         <!-- Stacked Horizontal Vote Bar (Left: Convict, Center: Abstain, Right: Acquit) -->
-        <div class="relative pt-5 pb-1">
+        <div class="relative pt-5 pb-0.5 sm:pb-1">
           <!-- 14-vote Threshold Marker (14 / 20 = 70%) -->
           <div
             class="absolute top-0 bottom-0 z-20 pointer-events-none flex flex-col items-center"
             style="left: 70%; transform: translateX(-50%);"
           >
-            <div class="whitespace-nowrap text-[10px] sm:text-xs font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2 py-0.5 rounded shadow">
-              14 to Convict (2/3 of 20)
+            <div class="whitespace-nowrap text-[9px] sm:text-xs font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-1.5 sm:px-2 py-0.5 rounded shadow">
+              14 to Convict
             </div>
             <div class="w-0.5 flex-1 bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.9)]"></div>
           </div>
 
           <!-- Bar Track -->
-          <div class="w-full h-7 sm:h-8 bg-slate-700/90 rounded-lg overflow-hidden flex shadow-inner border border-slate-600">
+          <div class="w-full h-6 sm:h-8 bg-slate-700/90 rounded-lg overflow-hidden flex shadow-inner border border-slate-600">
             <!-- Left: Convict (Crimson/Red) -->
             <div
               id="barConvict"
-              class="bar-segment h-full bg-red-600 flex items-center justify-center text-xs font-extrabold text-white overflow-hidden"
+              class="bar-segment h-full bg-red-600 flex items-center justify-center text-[11px] sm:text-xs font-extrabold text-white overflow-hidden"
               style="width: 0%"
               title="Convict"
             ></div>
@@ -137,7 +137,7 @@
             <!-- Center: Abstain (Amber/Gray) -->
             <div
               id="barAbstain"
-              class="bar-segment h-full bg-amber-500 flex items-center justify-center text-xs font-extrabold text-slate-950 overflow-hidden"
+              class="bar-segment h-full bg-amber-500 flex items-center justify-center text-[11px] sm:text-xs font-extrabold text-slate-950 overflow-hidden"
               style="width: 0%"
               title="Abstain"
             ></div>
@@ -148,34 +148,34 @@
             <!-- Right: Acquit (Navy/Blue) -->
             <div
               id="barAcquit"
-              class="bar-segment h-full bg-blue-600 flex items-center justify-center text-xs font-extrabold text-white overflow-hidden"
+              class="bar-segment h-full bg-blue-600 flex items-center justify-center text-[11px] sm:text-xs font-extrabold text-white overflow-hidden"
               style="width: 0%"
               title="Acquit"
             ></div>
           </div>
         </div>
 
-        <!-- Numeric Counters Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-3 text-center">
-          <div class="bg-red-950/60 border border-red-700/60 rounded-lg px-2 py-1.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-red-300">Convict</div>
-            <div id="countConvict" class="text-xl sm:text-2xl font-black text-red-400 leading-tight">0</div>
+        <!-- Numeric Counters Grid: compact 5-col on mobile & desktop -->
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mt-2.5 sm:mt-3 text-center">
+          <div class="bg-red-950/60 border border-red-700/60 rounded-lg px-1 sm:px-2 py-1 sm:py-1.5">
+            <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide text-red-300 truncate">Convict</div>
+            <div id="countConvict" class="text-lg sm:text-2xl font-black text-red-400 leading-tight">0</div>
           </div>
-          <div class="bg-amber-950/50 border border-amber-600/50 rounded-lg px-2 py-1.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Abstain</div>
-            <div id="countAbstain" class="text-xl sm:text-2xl font-black text-amber-400 leading-tight">0</div>
+          <div class="bg-amber-950/50 border border-amber-600/50 rounded-lg px-1 sm:px-2 py-1 sm:py-1.5">
+            <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide text-amber-300 truncate">Abstain</div>
+            <div id="countAbstain" class="text-lg sm:text-2xl font-black text-amber-400 leading-tight">0</div>
           </div>
-          <div class="bg-blue-950/60 border border-blue-700/60 rounded-lg px-2 py-1.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-300">Acquit</div>
-            <div id="countAcquit" class="text-xl sm:text-2xl font-black text-blue-400 leading-tight">0</div>
+          <div class="bg-blue-950/60 border border-blue-700/60 rounded-lg px-1 sm:px-2 py-1 sm:py-1.5">
+            <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide text-blue-300 truncate">Acquit</div>
+            <div id="countAcquit" class="text-lg sm:text-2xl font-black text-blue-400 leading-tight">0</div>
           </div>
-          <div class="bg-slate-700/60 border border-slate-500/60 rounded-lg px-2 py-1.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Pending</div>
-            <div id="countUndecided" class="text-xl sm:text-2xl font-black text-white leading-tight">20</div>
+          <div class="bg-slate-700/60 border border-slate-500/60 rounded-lg px-1 sm:px-2 py-1 sm:py-1.5">
+            <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-300 truncate">Pending</div>
+            <div id="countUndecided" class="text-lg sm:text-2xl font-black text-white leading-tight">20</div>
           </div>
-          <div class="col-span-2 sm:col-span-1 bg-slate-900/70 border border-dashed border-red-500/60 rounded-lg px-2 py-1.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Excluded</div>
-            <div id="countExcluded" class="text-xl sm:text-2xl font-black text-slate-400 leading-tight">4</div>
+          <div class="bg-slate-900/70 border border-dashed border-red-500/60 rounded-lg px-1 sm:px-2 py-1 sm:py-1.5">
+            <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-400 truncate">Excluded</div>
+            <div id="countExcluded" class="text-lg sm:text-2xl font-black text-slate-400 leading-tight">4</div>
           </div>
         </div>
       </div>
@@ -183,24 +183,24 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1">
     <!-- Quick Instructions Legend -->
-    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 mb-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
       <div class="text-xs sm:text-sm text-slate-700">
-        <span class="font-bold text-slate-900">How to vote:</span> Click any eligible senator's card to cycle their vote:
+        <span class="font-bold text-slate-900">How to vote:</span> Tap any eligible senator's card (sorted alphabetically by last name):
       </div>
-      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-100 text-red-800 border border-red-300">
-          <span class="w-2 h-2 rounded-full bg-red-600"></span> 1st Click: Convict
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold">
+        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-red-100 text-red-800 border border-red-300">
+          <span class="w-2 h-2 rounded-full bg-red-600"></span> 1st: Convict
         </span>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-300">
-          <span class="w-2 h-2 rounded-full bg-blue-600"></span> 2nd Click: Acquit
+        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-300">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span> 2nd: Acquit
         </span>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
-          <span class="w-2 h-2 rounded-full bg-amber-500"></span> 3rd Click: Abstain
+        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span> 3rd: Abstain
         </span>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
-          4th Click: Reset
+        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+          4th: Reset
         </span>
       </div>
     </div>
@@ -209,7 +209,7 @@
     <section aria-label="20th Congress Senators">
       <div
         id="senatorsGrid"
-        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4"
+        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-4"
       ></div>
     </section>
 
@@ -218,6 +218,8 @@
       <p>
         Portraits are fetched dynamically from the
         <a href="https://en.wikipedia.org/api/rest_v1/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-700">Wikipedia REST API</a>
+        and
+        <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-700">Wikimedia Commons</a>
         with automatic silhouette/initials fallback when unavailable.
       </p>
       <p>
@@ -316,110 +318,138 @@
       return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
-    // Helper: Show subtle toast message
+    // Helper: Sort key by last name (handles "dela Rosa", etc.)
+    function getLastNameKey(name) {
+      const cleaned = name.replace(/["']/g, '').trim();
+      const parts = cleaned.split(/\s+/);
+      // Keep compound surname prefixes like "dela" attached
+      if (parts.length >= 2 && parts[parts.length - 2].toLowerCase() === 'dela') {
+        return parts.slice(-2).join(' ').toLowerCase();
+      }
+      return parts[parts.length - 1].toLowerCase();
+    }
+
+    // Sort senators: 20 eligible alphabetically by last name first, then 4 excluded alphabetically
+    SENATORS.sort((a, b) => {
+      if (a.excluded !== b.excluded) return a.excluded ? 1 : -1;
+      const cmp = getLastNameKey(a.name).localeCompare(getLastNameKey(b.name));
+      return cmp !== 0 ? cmp : a.name.localeCompare(b.name);
+    });
+
+    // Helper: Render fallback SVG silhouette with senator initials
+    function createFallbackAvatar(name, excluded) {
+      const initials = getInitials(name);
+      const bg = excluded ? 'bg-slate-300 text-slate-600' : 'bg-slate-200 text-slate-700';
+      return `
+        <div class="w-full h-full ${bg} flex flex-col items-center justify-center">
+          <svg class="w-10 h-10 sm:w-12 sm:h-12 opacity-40 mb-1" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+          <span class="text-xs sm:text-sm font-extrabold tracking-wider opacity-75">${initials}</span>
+        </div>
+      `;
+    }
+
+    // Toast notification helper
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
+      if (!toast) return;
       toast.textContent = message;
       toast.classList.remove('opacity-0', 'translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
         toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
       }, 2400);
     }
 
-    // Helper: Copy text reliably inside iframes & standard browsers
+    // Safe clipboard copy using execCommand for iframe/GitHub Pages compatibility
     function copyTextToClipboard(text) {
       const textarea = document.createElement('textarea');
       textarea.value = text;
-      textarea.setAttribute('readonly', '');
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
       textarea.select();
       try {
         document.execCommand('copy');
-        showToast('Tally copied to clipboard!');
-      } catch (err) {
-        showToast('Unable to copy tally.');
+        showToast('Vote tally copied to clipboard!');
+      } catch (e) {
+        showToast('Could not copy automatically.');
       }
       document.body.removeChild(textarea);
     }
 
-    // Build fallback portrait HTML (clean silhouette with initials)
-    function createFallbackPortrait(name, excluded) {
-      const initials = getInitials(name);
-      const bg = excluded ? 'bg-slate-300 text-slate-600' : 'bg-slate-200 text-slate-700';
-      return `
-        <div class="w-full h-full flex flex-col items-center justify-center ${bg} select-none">
-          <svg class="w-14 h-14 opacity-40 mb-1" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-          </svg>
-          <span class="text-sm font-extrabold tracking-widest opacity-70">${initials}</span>
-        </div>
-      `;
-    }
-
-    // Render all 24 senator cards
+    // Render all 24 senator cards into the grid
     function renderGrid() {
       const grid = document.getElementById('senatorsGrid');
+      if (!grid) return;
       grid.innerHTML = '';
 
       SENATORS.forEach(senator => {
-        const card = document.createElement('button');
-        card.type = 'button';
+        const card = document.createElement('div');
         card.dataset.id = senator.id;
-        card.setAttribute('aria-label', senator.excluded ? `${senator.name} - ${senator.reason}` : `Vote for ${senator.name}`);
 
         if (senator.excluded) {
-          card.className = 'senator-card is-excluded relative text-left flex flex-col rounded-xl border-2 border-dashed border-slate-400 bg-slate-200/80 overflow-hidden shadow-sm cursor-not-allowed';
-          card.title = senator.reason;
+          card.className = 'senator-card is-excluded relative rounded-xl overflow-hidden border-2 border-dashed border-red-400 bg-slate-100 shadow-sm flex flex-col opacity-85 cursor-not-allowed';
+          card.setAttribute('aria-label', `${senator.name} - Excluded`);
           card.innerHTML = `
-            <div class="px-2.5 pt-2.5 pb-1.5 border-b border-dashed border-slate-300 bg-slate-200">
-              <div class="text-xs sm:text-sm font-extrabold text-slate-600 leading-tight line-clamp-2 min-h-[2.2em]">${senator.name}</div>
-              <div class="mt-1 flex items-center justify-between gap-1">
-                <span class="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-300 text-slate-600 truncate">${senator.party}</span>
-              </div>
+            <div class="px-2 pt-2 pb-1.5 text-center border-b border-slate-200 bg-slate-200/70">
+              <div class="text-xs sm:text-sm font-bold text-slate-700 leading-tight line-clamp-1">${senator.name}</div>
+              <div class="text-[10px] font-medium text-slate-500 truncate">${senator.party}</div>
             </div>
-            <div class="relative portrait-wrap w-full overflow-hidden bg-slate-300">
+            <div class="portrait-wrap relative w-full bg-slate-200 overflow-hidden">
               <div id="portrait-container-${senator.id}" class="w-full h-full grayscale opacity-55">
-                ${createFallbackPortrait(senator.name, true)}
+                ${createFallbackAvatar(senator.name, true)}
               </div>
-              <div class="absolute inset-0 excluded-hatch pointer-events-none"></div>
-              <div class="absolute inset-0 flex items-center justify-center pointer-events-none p-2">
-                <div class="excluded-stamp border-2 border-red-700 bg-red-600/90 text-white text-[11px] sm:text-xs font-black uppercase px-2.5 py-1 rounded">
-                  EXCLUDED
-                </div>
+              <div class="excluded-hatch absolute inset-0 pointer-events-none flex items-center justify-center p-2">
+                <span class="excluded-stamp bg-red-700/90 text-white text-[10px] sm:text-xs font-black uppercase px-2.5 py-1 rounded border-2 border-white">
+                  Excluded
+                </span>
               </div>
             </div>
-            <div class="px-2 py-2 bg-slate-300/70 border-t border-dashed border-slate-400 text-center">
-              <span class="text-[10px] font-bold text-red-800 leading-tight block">${senator.reason.replace('Excluded (', '').replace(')', '')}</span>
+            <div class="px-2 py-1.5 bg-red-50 border-t border-red-200 text-center mt-auto">
+              <div class="text-[10px] font-bold text-red-700 leading-tight truncate" title="${senator.reason || 'Excluded'}">
+                ${senator.reason || 'Excluded'}
+              </div>
             </div>
           `;
         } else {
-          card.className = 'senator-card relative text-left flex flex-col rounded-xl border-2 border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md hover:border-slate-400 cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-500';
+          card.className = 'senator-card relative rounded-xl overflow-hidden border-2 border-slate-200 bg-white shadow-sm hover:shadow-md flex flex-col cursor-pointer';
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', `${senator.name} - Click to cycle vote`);
           card.innerHTML = `
-            <div class="px-2.5 pt-2.5 pb-1.5 border-b border-slate-100 bg-white card-header">
-              <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight line-clamp-2 min-h-[2.2em]">${senator.name}</div>
-              <div class="mt-1 flex items-center justify-between gap-1">
-                <span class="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 truncate">${senator.party}</span>
-                <span class="vote-dot w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>
+            <div class="px-2 pt-2 pb-1.5 text-center border-b border-slate-100 bg-white flex items-center justify-between gap-1">
+              <span class="vote-dot w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs sm:text-sm font-bold text-slate-900 leading-tight truncate">${senator.name}</div>
+                <div class="text-[10px] font-medium text-slate-500 truncate">${senator.party}</div>
               </div>
+              <span class="w-2 shrink-0"></span>
             </div>
-            <div class="relative portrait-wrap w-full overflow-hidden bg-slate-100">
+            <div class="portrait-wrap relative w-full bg-slate-200 overflow-hidden">
               <div id="portrait-container-${senator.id}" class="w-full h-full">
-                ${createFallbackPortrait(senator.name, false)}
+                ${createFallbackAvatar(senator.name, false)}
               </div>
               <div class="vote-overlay absolute inset-0 pointer-events-none transition-colors duration-200"></div>
             </div>
-            <div class="card-footer px-2 py-2 bg-slate-50 border-t border-slate-100 text-center transition-colors duration-200">
-              <span class="status-badge text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-500">Undecided</span>
+            <div class="card-footer px-2 py-1.5 bg-slate-50 border-t border-slate-100 text-center mt-auto transition-colors duration-200">
+              <span class="status-badge text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                Undecided
+              </span>
             </div>
           `;
 
           card.addEventListener('click', () => cycleVote(senator.id));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              cycleVote(senator.id);
+            }
+          });
         }
 
         grid.appendChild(card);
@@ -539,46 +569,72 @@
 
       // Update dynamic verdict banner
       const banner = document.getElementById('verdictBanner');
-      const maxPossibleConvict = convict + undecided;
-
-      banner.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs sm:text-sm font-bold uppercase tracking-wide border transition-colors';
+      banner.className = 'inline-flex items-center justify-center sm:justify-start gap-2 px-2.5 py-1 rounded-md text-[11px] sm:text-sm font-bold uppercase tracking-wide border text-center sm:text-left';
 
       if (convict >= CONVICTION_THRESHOLD) {
-        banner.classList.add('bg-red-600', 'text-white', 'border-red-400', 'shadow-md');
-        banner.textContent = `CONVICTION REACHED (${convict} / ${ELIGIBLE_TOTAL} — 14+ Required)`;
-      } else if (maxPossibleConvict < CONVICTION_THRESHOLD) {
-        banner.classList.add('bg-blue-700', 'text-white', 'border-blue-400', 'shadow-md');
-        banner.textContent = `ACQUITTED (Conviction mathematically impossible — max ${maxPossibleConvict} left)`;
+        banner.classList.add('bg-red-700', 'text-white', 'border-red-400');
+        banner.textContent = `CONVICTION REACHED — ${convict} of ${CONVICTION_THRESHOLD} Needed`;
+      } else if (convict + undecided < CONVICTION_THRESHOLD) {
+        banner.classList.add('bg-blue-700', 'text-white', 'border-blue-400');
+        banner.textContent = `ACQUITTED — Max Possible Convict Votes: ${convict + undecided}`;
       } else {
-        banner.classList.add('bg-slate-700', 'text-slate-100', 'border-slate-600');
         const needed = CONVICTION_THRESHOLD - convict;
+        banner.classList.add('bg-slate-700', 'text-slate-100', 'border-slate-600');
         banner.textContent = `Trial in Progress — ${needed} More Vote${needed === 1 ? '' : 's'} Needed to Convict`;
       }
     }
 
-    // Fetch official portraits online via Wikipedia REST API
+    // Fetch official portraits online via multiple databases:
+    // 1. Wikipedia REST API (summary endpoint)
+    // 2. MediaWiki PageImages API (fallback for higher-res / alternate thumbnails)
     async function fetchPortrait(senator) {
       const container = document.getElementById(`portrait-container-${senator.id}`);
       if (!container) return;
 
-      try {
-        const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(senator.wiki)}`;
-        const response = await fetch(url);
-        if (!response.ok) return;
-
-        const data = await response.json();
-        const imgSrc = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source);
-        if (!imgSrc) return;
-
+      const tryLoadImage = (src) => new Promise((resolve, reject) => {
+        if (!src) return reject(new Error('No src'));
         const img = new Image();
-        img.src = imgSrc;
+        img.src = src;
         img.alt = senator.name;
         img.loading = 'lazy';
         img.className = 'w-full h-full object-cover object-top';
-        img.onload = () => {
-          container.innerHTML = '';
-          container.appendChild(img);
-        };
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Image failed to load'));
+      });
+
+      // Source 1: Wikipedia REST API
+      try {
+        const restUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(senator.wiki)}`;
+        const response = await fetch(restUrl);
+        if (response.ok) {
+          const data = await response.json();
+          const imgSrc = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source);
+          if (imgSrc) {
+            const img = await tryLoadImage(imgSrc);
+            container.innerHTML = '';
+            container.appendChild(img);
+            return;
+          }
+        }
+      } catch (err) {
+        // Proceed to Source 2
+      }
+
+      // Source 2: Wikipedia MediaWiki PageImages API (CORS enabled with origin=*)
+      try {
+        const mwUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(senator.wiki)}&prop=pageimages&format=json&pithumbsize=500&origin=*`;
+        const response = await fetch(mwUrl);
+        if (response.ok) {
+          const data = await response.json();
+          const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
+          const thumbSrc = pages[0] && pages[0].thumbnail && pages[0].thumbnail.source;
+          if (thumbSrc) {
+            const img = await tryLoadImage(thumbSrc);
+            container.innerHTML = '';
+            container.appendChild(img);
+            return;
+          }
+        }
       } catch (err) {
         // Keep clean fallback silhouette on error
       }
