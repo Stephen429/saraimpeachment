@@ -81,7 +81,7 @@
             type="button"
             class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 transition cursor-pointer"
           >
-            <span>Share</span>
+            Share
           </button>
 
           <button
@@ -89,7 +89,7 @@
             type="button"
             class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-red-700 hover:bg-red-600 text-white transition cursor-pointer"
           >
-            <span>Reset</span>
+            Reset
           </button>
         </div>
       </div>
@@ -222,6 +222,11 @@
         20th Congress of the Philippines &bull;
         Conviction threshold is 2/3 of the 20 eligible senator-judges (14 votes).
       </p>
+
+      <p id="saveStatus" class="text-emerald-700 font-semibold">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1"></span>
+        Automatic saving enabled
+      </p>
     </footer>
 
   </main>
@@ -233,6 +238,7 @@
   ></div>
 
   <script>
+
     /* ==========================================
        SENATOR ROSTER
     ========================================== */
@@ -328,7 +334,7 @@
 
 
     /* ==========================================
-       VERIFIED COMMONS FILES
+       COMMONS FILES
     ========================================== */
 
     const COMMONS_FILES = {
@@ -401,7 +407,6 @@
 
     };
 
-    // Apply verified Commons filenames
     SENATORS.forEach(senator => {
       if (COMMONS_FILES[senator.wiki]) {
         senator.commonsFile = COMMONS_FILES[senator.wiki];
@@ -431,10 +436,127 @@
 
 
     /* ==========================================
+       LOCAL STORAGE MEMORY SYSTEM
+    ========================================== */
+
+    const STORAGE_KEY = 'saraDuterteImpeachmentVotes_v1';
+
+    // Restore votes from browser storage
+    function loadSavedVotes() {
+
+      try {
+
+        const savedData = localStorage.getItem(STORAGE_KEY);
+
+        if (!savedData) {
+          console.info('[Memory] No saved votes found. Starting fresh.');
+          return false;
+        }
+
+        const parsedVotes = JSON.parse(savedData);
+
+        if (
+          !parsedVotes ||
+          typeof parsedVotes !== 'object' ||
+          Array.isArray(parsedVotes)
+        ) {
+          throw new Error('Invalid saved vote data.');
+        }
+
+        SENATORS.forEach(s => {
+
+          if (s.excluded) return;
+
+          const savedVote = parsedVotes[s.id];
+
+          votes[s.id] = VOTE_CYCLE.includes(savedVote)
+            ? savedVote
+            : null;
+
+        });
+
+        console.info('[Memory] Previous votes successfully restored.');
+
+        return true;
+
+      } catch (error) {
+
+        console.error('[Memory] Failed to restore votes:', error);
+
+        return false;
+
+      }
+
+    }
+
+
+    // Save votes automatically
+    function saveVotes() {
+
+      try {
+
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(votes)
+        );
+
+        updateSaveStatus(true);
+
+        return true;
+
+      } catch (error) {
+
+        console.error('[Memory] Failed to save votes:', error);
+
+        updateSaveStatus(false);
+
+        return false;
+
+      }
+
+    }
+
+
+    // Show whether browser storage is working
+    function updateSaveStatus(success) {
+
+      const status = document.getElementById('saveStatus');
+
+      if (!status) return;
+
+      if (success) {
+
+        status.innerHTML = `
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1"></span>
+          All changes saved automatically
+        `;
+
+        status.className = 'text-emerald-700 font-semibold';
+
+      } else {
+
+        status.innerHTML = `
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-red-500 mr-1"></span>
+          Unable to save changes in this browser
+        `;
+
+        status.className = 'text-red-700 font-semibold';
+
+      }
+
+    }
+
+
+    // Restore saved votes immediately
+    loadSavedVotes();
+
+
+    /* ==========================================
        HELPER FUNCTIONS
     ========================================== */
 
     function getInitials(fullName) {
+
       const cleaned = fullName.replace(/["']/g, '').trim();
       const parts = cleaned.split(/\s+/);
 
@@ -446,10 +568,12 @@
         parts[0][0] +
         parts[parts.length - 1][0]
       ).toUpperCase();
+
     }
 
 
     function getLastNameKey(name) {
+
       const cleaned = name
         .replace(/\(SP\)/gi, '')
         .replace(/["']/g, '')
@@ -465,10 +589,10 @@
       }
 
       return (parts[parts.length - 1] || '').toLowerCase();
+
     }
 
 
-    // Sort senators
     SENATORS.sort((a, b) => {
 
       if (a.excluded !== b.excluded) {
@@ -484,6 +608,7 @@
       );
 
       return cmp !== 0 ? cmp : a.name.localeCompare(b.name);
+
     });
 
 
@@ -492,6 +617,7 @@
     ========================================== */
 
     function createFallbackAvatar(name, excluded) {
+
       const initials = getInitials(name);
 
       const bg = excluded
@@ -514,6 +640,7 @@
 
         </div>
       `;
+
     }
 
 
@@ -524,7 +651,9 @@
     let toastTimer = null;
 
     function showToast(message) {
+
       const toast = document.getElementById('toast');
+
       if (!toast) return;
 
       toast.textContent = message;
@@ -535,9 +664,12 @@
       clearTimeout(toastTimer);
 
       toastTimer = setTimeout(() => {
+
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-2');
+
       }, 2400);
+
     }
 
 
@@ -546,6 +678,7 @@
     ========================================== */
 
     function copyTextToClipboard(text) {
+
       const textarea = document.createElement('textarea');
 
       textarea.value = text;
@@ -553,9 +686,11 @@
       textarea.style.opacity = '0';
 
       document.body.appendChild(textarea);
+
       textarea.select();
 
       try {
+
         const successful = document.execCommand('copy');
 
         if (successful) {
@@ -565,10 +700,13 @@
         }
 
       } catch (e) {
+
         showToast('Could not copy automatically.');
+
       }
 
       document.body.removeChild(textarea);
+
     }
 
 
@@ -577,6 +715,7 @@
     ========================================== */
 
     function renderGrid() {
+
       const grid = document.getElementById('senatorsGrid');
 
       if (!grid) return;
@@ -586,6 +725,7 @@
       SENATORS.forEach(senator => {
 
         const card = document.createElement('div');
+
         card.dataset.id = senator.id;
 
         if (senator.excluded) {
@@ -602,7 +742,7 @@
 
             <div class="px-2 pt-2 pb-1.5 text-center border-b border-slate-200 bg-slate-200/70">
 
-              <div class="text-xs sm:text-sm font-bold text-slate-700 leading-tight line-clamp-1">
+              <div class="text-xs sm:text-sm font-bold text-slate-700 leading-tight">
                 ${senator.name}
               </div>
 
@@ -708,8 +848,11 @@
           card.addEventListener('keydown', e => {
 
             if (e.key === 'Enter' || e.key === ' ') {
+
               e.preventDefault();
+
               cycleVote(senator.id);
+
             }
 
           });
@@ -719,6 +862,7 @@
         grid.appendChild(card);
 
       });
+
     }
 
 
@@ -727,6 +871,7 @@
     ========================================== */
 
     function cycleVote(id) {
+
       const current = votes[id];
 
       const nextIndex =
@@ -734,8 +879,12 @@
 
       votes[id] = VOTE_CYCLE[nextIndex];
 
+      // Save immediately after every vote change
+      saveVotes();
+
       updateCardVisual(id);
       updateTally();
+
     }
 
 
@@ -744,6 +893,7 @@
     ========================================== */
 
     function updateCardVisual(id) {
+
       const card = document.querySelector(
         `.senator-card[data-id="${id}"]`
       );
@@ -843,6 +993,7 @@
         dot.classList.add('bg-slate-300');
 
       }
+
     }
 
 
@@ -922,12 +1073,14 @@
       if (convict >= CONVICTION_THRESHOLD) {
 
         banner.classList.add('bg-red-700', 'text-white');
+
         banner.textContent =
           `CONVICTED (${convict}/${CONVICTION_THRESHOLD})`;
 
       } else if (convict + undecided < CONVICTION_THRESHOLD) {
 
         banner.classList.add('bg-blue-700', 'text-white');
+
         banner.textContent =
           `ACQUITTED (Max ${convict + undecided})`;
 
@@ -936,10 +1089,12 @@
         const needed = CONVICTION_THRESHOLD - convict;
 
         banner.classList.add('bg-slate-700', 'text-slate-100');
+
         banner.textContent =
           `${needed} More Needed to Convict`;
 
       }
+
     }
 
 
@@ -967,7 +1122,6 @@
         .trim();
 
 
-      // Safely load an image
       const tryLoadImage = (src) => new Promise((resolve, reject) => {
 
         if (!src) {
@@ -981,19 +1135,14 @@
         img.className = 'w-full h-full object-cover object-top';
         img.decoding = 'async';
 
-        // Register event listeners BEFORE assigning src
         img.onload = () => resolve(img);
-
-        img.onerror = () => {
-          reject(new Error('Image failed to load'));
-        };
+        img.onerror = () => reject(new Error('Image failed to load'));
 
         img.src = src;
 
       });
 
 
-      // Display successfully loaded image
       const displayImage = async (src) => {
 
         const img = await tryLoadImage(src);
@@ -1005,10 +1154,7 @@
       };
 
 
-      /* ------------------------------------------
-         SOURCE 1: WIKIMEDIA COMMONS
-         Exact Senate portrait filenames
-      ------------------------------------------ */
+      // SOURCE 1: Wikimedia Commons
 
       if (senator.commonsFile) {
 
@@ -1034,39 +1180,30 @@
 
           const info = pages[0]?.imageinfo?.[0];
 
-          const imgSrc =
-            info?.thumburl ||
-            info?.url;
+          const imgSrc = info?.thumburl || info?.url;
 
           if (imgSrc) {
 
             await displayImage(imgSrc);
 
-            console.info(
-              `[Portrait] ${cleanName}: Wikimedia Commons`
-            );
+            console.info(`[Portrait] ${cleanName}: Wikimedia Commons`);
 
             return;
+
           }
 
           throw new Error('Commons portrait not found');
 
         } catch (err) {
 
-          console.warn(
-            `[Portrait] Commons failed for ${cleanName}:`,
-            err
-          );
+          console.warn(`[Portrait] Commons failed for ${cleanName}:`, err);
 
         }
 
       }
 
 
-      /* ------------------------------------------
-         SOURCE 2: WIKIPEDIA REST API V1
-         Thumbnail first, original image second
-      ------------------------------------------ */
+      // SOURCE 2: Wikipedia REST API V1
 
       try {
 
@@ -1094,28 +1231,22 @@
 
           await displayImage(imgSrc);
 
-          console.info(
-            `[Portrait] ${cleanName}: Wikipedia REST V1`
-          );
+          console.info(`[Portrait] ${cleanName}: Wikipedia REST V1`);
 
           return;
+
         }
 
         throw new Error('No image found in REST V1 response');
 
       } catch (err) {
 
-        console.warn(
-          `[Portrait] REST V1 failed for ${cleanName}:`,
-          err
-        );
+        console.warn(`[Portrait] REST V1 failed for ${cleanName}:`, err);
 
       }
 
 
-      /* ------------------------------------------
-         SOURCE 3: WIKIPEDIA PAGEIMAGES API
-      ------------------------------------------ */
+      // SOURCE 3: Wikipedia PageImages API
 
       try {
 
@@ -1142,26 +1273,20 @@
 
           await displayImage(imgSrc);
 
-          console.info(
-            `[Portrait] ${cleanName}: Wikipedia PageImages`
-          );
+          console.info(`[Portrait] ${cleanName}: Wikipedia PageImages`);
 
           return;
+
         }
 
       } catch (err) {
 
-        console.warn(
-          `[Portrait] PageImages failed for ${cleanName}:`,
-          err
-        );
+        console.warn(`[Portrait] PageImages failed for ${cleanName}:`, err);
 
       }
 
 
-      /* ------------------------------------------
-         SOURCE 4: WIKIDATA P18
-      ------------------------------------------ */
+      // SOURCE 4: Wikidata P18
 
       try {
 
@@ -1193,26 +1318,20 @@
 
           await displayImage(imgSrc);
 
-          console.info(
-            `[Portrait] ${cleanName}: Wikidata P18`
-          );
+          console.info(`[Portrait] ${cleanName}: Wikidata P18`);
 
           return;
+
         }
 
       } catch (err) {
 
-        console.warn(
-          `[Portrait] Wikidata failed for ${cleanName}:`,
-          err
-        );
+        console.warn(`[Portrait] Wikidata failed for ${cleanName}:`, err);
 
       }
 
 
-      /* ------------------------------------------
-         SOURCE 5: UI AVATARS
-      ------------------------------------------ */
+      // SOURCE 5: UI Avatars
 
       try {
 
@@ -1230,28 +1349,17 @@
 
         await displayImage(avatarUrl);
 
-        console.info(
-          `[Portrait] ${cleanName}: UI Avatars fallback`
-        );
+        console.info(`[Portrait] ${cleanName}: UI Avatars fallback`);
 
         return;
 
       } catch (err) {
 
-        console.warn(
-          `[Portrait] Avatar fallback failed for ${cleanName}:`,
-          err
-        );
+        console.warn(`[Portrait] Avatar fallback failed for ${cleanName}:`, err);
 
       }
 
-
-      // All image sources failed.
-      // Keep the built-in SVG fallback.
-
-      console.error(
-        `[Portrait] No image available for ${cleanName}.`
-      );
+      console.error(`[Portrait] No image available for ${cleanName}.`);
 
     }
 
@@ -1286,6 +1394,9 @@
         }
 
       });
+
+      // Persist reset state
+      saveVotes();
 
       updateTally();
 
@@ -1381,9 +1492,23 @@
 
     renderGrid();
 
+    // Restore saved vote appearance
+    SENATORS.forEach(s => {
+
+      if (!s.excluded) {
+        updateCardVisual(s.id);
+      }
+
+    });
+
+    // Recalculate tally from restored votes
     updateTally();
 
+    // Load portraits
     loadAllPortraits();
+
+    // Initialize save indicator
+    updateSaveStatus(true);
 
   </script>
 
