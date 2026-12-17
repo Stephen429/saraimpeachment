@@ -1,19 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sara Duterte Impeachment Trial Vote Calculator | 20th Congress</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    /* Diagonal hatching overlay for excluded senators */
     .excluded-hatch {
       background-image: repeating-linear-gradient(
         -45deg,
@@ -24,21 +26,19 @@
       );
     }
 
-    /* Prominent stamp graphic for excluded cards */
     .excluded-stamp {
       transform: rotate(-16deg);
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
       letter-spacing: 0.14em;
     }
 
-    /* Subtle transition for stacked bar segments */
     .bar-segment {
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Card interaction polish */
     .senator-card {
-      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease, background-color 0.2s ease;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
@@ -51,27 +51,30 @@
       transform: scale(0.985);
     }
 
-    /* Portrait frame aspect ratio */
     .portrait-wrap {
       aspect-ratio: 4 / 5;
     }
   </style>
 </head>
+
 <body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
 
-  <!-- Top Civic / Newsroom Header -->
+  <!-- HEADER -->
   <header class="bg-slate-900 text-white border-b-4 border-red-700 sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-2 sm:py-3.5">
+
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 text-[9px] sm:text-xs font-semibold uppercase tracking-wider text-amber-400">
             <span class="inline-block w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse shrink-0"></span>
             <span class="truncate">20th Congress &bull; Dec 17, 2026</span>
           </div>
+
           <h1 class="text-sm sm:text-xl font-extrabold tracking-tight truncate">
             Sara Duterte Impeachment Vote Calculator
           </h1>
         </div>
+
         <div class="flex items-center gap-1.5 shrink-0">
           <button
             id="copyTallyBtn"
@@ -80,6 +83,7 @@
           >
             <span>Share</span>
           </button>
+
           <button
             id="resetBtn"
             type="button"
@@ -90,20 +94,21 @@
         </div>
       </div>
 
-      <!-- Compact Live Vote Line Counter -->
+      <!-- LIVE COUNTER -->
       <div class="mt-1.5 sm:mt-2.5 bg-slate-800/95 border border-slate-700 rounded-lg px-2 py-1.5 sm:p-2.5">
+
         <div class="flex items-center justify-between gap-2 mb-1">
-          <div id="verdictBanner" class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-700 text-slate-100 truncate">
+          <div id="verdictBanner"
+            class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-700 text-slate-100 truncate">
             14 Needed to Convict
           </div>
+
           <div class="text-[10px] sm:text-xs text-slate-300 font-semibold tabular-nums shrink-0">
             <span id="votesCastLabel">0</span>/20
           </div>
         </div>
 
-        <!-- Stacked Horizontal Vote Bar (Left: Convict, Center: Abstain, Right: Acquit) -->
         <div class="relative pt-2.5">
-          <!-- 14-vote Threshold Marker (14 / 20 = 70%) -->
           <div
             class="absolute top-0 bottom-0 z-20 pointer-events-none flex flex-col items-center"
             style="left: 70%; transform: translateX(-50%);"
@@ -115,76 +120,91 @@
           </div>
 
           <div class="w-full h-3 sm:h-4 bg-slate-700 rounded overflow-hidden flex border border-slate-600">
-            <div
-              id="barConvict"
+            <div id="barConvict"
               class="bar-segment h-full bg-red-600 flex items-center justify-center text-[9px] font-extrabold text-white overflow-hidden"
               style="width: 0%"
-              title="Convict"
-            ></div>
+              title="Convict"></div>
+
             <div id="barGapLeft" class="bar-segment h-full bg-transparent"></div>
-            <div
-              id="barAbstain"
+
+            <div id="barAbstain"
               class="bar-segment h-full bg-amber-500 flex items-center justify-center text-[9px] font-extrabold text-slate-950 overflow-hidden"
               style="width: 0%"
-              title="Abstain"
-            ></div>
+              title="Abstain"></div>
+
             <div id="barGapRight" class="bar-segment h-full bg-transparent"></div>
-            <div
-              id="barAcquit"
+
+            <div id="barAcquit"
               class="bar-segment h-full bg-blue-600 flex items-center justify-center text-[9px] font-extrabold text-white overflow-hidden"
               style="width: 0%"
-              title="Acquit"
-            ></div>
+              title="Acquit"></div>
           </div>
         </div>
 
-        <!-- Compact 4-Pill Counter Strip -->
+        <!-- COUNTERS -->
         <div class="grid grid-cols-4 gap-1 sm:gap-1.5 mt-1.5 text-center tabular-nums">
+
           <div class="bg-red-950/60 border border-red-700/50 rounded px-1 py-0.5 flex items-center justify-between sm:justify-center sm:gap-1.5">
             <span class="text-[9px] sm:text-[10px] font-bold uppercase text-red-300">Conv</span>
             <span id="countConvict" class="text-xs sm:text-sm font-black text-red-400 leading-none">0</span>
           </div>
+
           <div class="bg-amber-950/50 border border-amber-600/40 rounded px-1 py-0.5 flex items-center justify-between sm:justify-center sm:gap-1.5">
             <span class="text-[9px] sm:text-[10px] font-bold uppercase text-amber-300">Abst</span>
             <span id="countAbstain" class="text-xs sm:text-sm font-black text-amber-400 leading-none">0</span>
           </div>
+
           <div class="bg-blue-950/60 border border-blue-700/50 rounded px-1 py-0.5 flex items-center justify-between sm:justify-center sm:gap-1.5">
             <span class="text-[9px] sm:text-[10px] font-bold uppercase text-blue-300">Acq</span>
             <span id="countAcquit" class="text-xs sm:text-sm font-black text-blue-400 leading-none">0</span>
           </div>
+
           <div class="bg-slate-700/60 border border-slate-500/50 rounded px-1 py-0.5 flex items-center justify-between sm:justify-center sm:gap-1.5">
             <span class="text-[9px] sm:text-[10px] font-bold uppercase text-slate-300">Left</span>
             <span id="countUndecided" class="text-xs sm:text-sm font-black text-white leading-none">20</span>
           </div>
+
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
+  <!-- MAIN -->
   <main class="max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-6 flex-1">
-    <!-- Quick Instructions Legend -->
+
+    <!-- INSTRUCTIONS -->
     <div class="bg-white border border-slate-200 rounded-xl p-2.5 sm:p-4 mb-3 sm:mb-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+
       <div class="text-[11px] sm:text-sm text-slate-700">
-        <span class="font-bold text-slate-900">Tap card:</span> Senators listed in Chronological Order to Read their Verdict:
+        <span class="font-bold text-slate-900">Tap card:</span>
+        Senators listed in Chronological Order to Read their Verdict:
       </div>
+
       <div class="flex flex-wrap items-center gap-1 sm:gap-2 text-[10px] sm:text-xs font-bold">
+
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300">
-          <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> 1x: Convict
+          <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+          1x: Convict
         </span>
+
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-300">
-          <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> 2x: Acquit
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+          2x: Acquit
         </span>
+
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> 3x: Abstain
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          3x: Abstain
         </span>
+
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
           4x: Reset
         </span>
+
       </div>
     </div>
 
-    <!-- Responsive Senators Grid: 2 cols mobile, 3-4 tablet, 6 desktop -->
+    <!-- SENATORS GRID -->
     <section aria-label="20th Congress Senators">
       <div
         id="senatorsGrid"
@@ -192,53 +212,78 @@
       ></div>
     </section>
 
-    <!-- Footer Note -->
+    <!-- FOOTER -->
     <footer class="mt-8 pt-4 border-t border-slate-200 text-center text-xs text-slate-500 space-y-1">
       <p>
-        Portraits query Wikidata, Wikipedia, Wikimedia Commons, and open search/avatar sources with automatic fallback if a host blocks requests.
+        Portraits prioritize Wikimedia Commons, followed by Wikipedia REST V1, PageImages, and Wikidata, with automatic fallback.
       </p>
+
       <p>
-        20th Congress of the Philippines &bull; Conviction threshold is 2/3 of the 20 eligible senator-judges (14 votes).
+        20th Congress of the Philippines &bull;
+        Conviction threshold is 2/3 of the 20 eligible senator-judges (14 votes).
       </p>
     </footer>
+
   </main>
 
-  <!-- Toast Notification (No alert() used) -->
+  <!-- TOAST -->
   <div
     id="toast"
     class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg shadow-xl border border-slate-700"
   ></div>
 
   <script>
-    /**
-     * Accurate 20th Congress Philippine Senate Roster (24 Senators)
-     * - 20 Eligible Senator-Judges (A-Z by last name, SP Gatchalian last)
-     * - 4 Excluded by the Senate Impeachment Court on Dec 17, 2026
-     */
+    /* ==========================================
+       SENATOR ROSTER
+    ========================================== */
+
     const SENATORS = [
-      // Eligible (20)
+
+      // ELIGIBLE (20)
+
       { id: 1, name: 'Bam Aquino', party: 'KANP', wiki: 'Bam_Aquino', commonsFile: 'Paolo Benigno "Bam" Aquino IV, Senate portrait 2025.png', lastVote: false, excluded: false },
-      { id: 2, name: 'Alan Peter Cayetano', party: 'Independent', wiki: 'Alan_Peter_Cayetano', commonsFile: 'Alan Peter S. Cayetano, Senate portrait 2025.png', lastVote: false, excluded: false },
+
+      { id: 2, name: 'Alan Peter Cayetano', party: 'Independent', wiki: 'Alan_Peter_Cayetano', commonsFile: '', lastVote: false, excluded: false },
+
       { id: 3, name: 'Pia Cayetano', party: 'Nacionalista', wiki: 'Pia_Cayetano', commonsFile: 'Pia S. Cayetano, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 4, name: 'JV Ejercito', party: 'NPC', wiki: 'JV_Ejercito', commonsFile: 'Joseph Victor "JV" G. Ejercito, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 5, name: 'Francis Escudero', party: 'NPC', wiki: 'Francis_Escudero', commonsFile: 'Francis "Chiz" G. Escudero, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 6, name: 'Bong Go', party: 'PDP–Laban', wiki: 'Bong_Go', commonsFile: 'Christopher Lawrence T. Go, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 7, name: 'Risa Hontiveros', party: 'Akbayan', wiki: 'Risa_Hontiveros', commonsFile: 'Risa Hontiveros, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 8, name: 'Panfilo Lacson', party: 'Independent', wiki: 'Panfilo_Lacson', commonsFile: 'Panfilo "Ping" M. Lacson, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 9, name: 'Lito Lapid', party: 'NPC', wiki: 'Lito_Lapid', commonsFile: 'Manuel "Lito" M. Lapid, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 10, name: 'Imee Marcos', party: 'Nacionalista', wiki: 'Imee_Marcos', commonsFile: 'Imee R. Marcos, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 11, name: 'Robin Padilla', party: 'PDP–Laban', wiki: 'Robin_Padilla', commonsFile: 'Robinhood C. Padilla, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 12, name: 'Kiko Pangilinan', party: 'Liberal', wiki: 'Francis_Pangilinan', commonsFile: 'Francis "Kiko" Pangilinan, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 13, name: 'Tito Sotto', party: 'NPC', wiki: 'Tito_Sotto', commonsFile: 'Vicente C. Sotto III, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 14, name: 'Erwin Tulfo', party: 'Lakas', wiki: 'Erwin_Tulfo', commonsFile: 'Erwin T. Tulfo, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 15, name: 'Raffy Tulfo', party: 'Independent', wiki: 'Raffy_Tulfo', commonsFile: 'Raffy T. Tulfo, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 16, name: 'Joel Villanueva', party: 'Independent', wiki: 'Joel_Villanueva', commonsFile: 'Joel Villanueva, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 17, name: 'Camille Villar', party: 'Nacionalista', wiki: 'Camille_Villar', commonsFile: 'Camille A. Villar, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 18, name: 'Mark Villar', party: 'Nacionalista', wiki: 'Mark_Villar', commonsFile: 'Mark A. Villar, Senate portrait 2025.png', lastVote: false, excluded: false },
+
       { id: 19, name: 'Juan Miguel Zubiri', party: 'Independent', wiki: 'Juan_Miguel_Zubiri', commonsFile: '', lastVote: false, excluded: false },
+
       { id: 20, name: 'Win Gatchalian (SP)', party: 'NPC', wiki: 'Win_Gatchalian', commonsFile: 'Win Gatchalian, Senate portrait 2025.png', lastVote: true, excluded: false },
 
-      // Excluded (4)
+
+      // EXCLUDED (4)
+
       {
         id: 21,
         name: 'Ronald "Bato" dela Rosa',
@@ -248,6 +293,7 @@
         excluded: true,
         reason: 'Excluded (In hiding / ICC warrant)'
       },
+
       {
         id: 22,
         name: 'Jinggoy Estrada',
@@ -257,6 +303,7 @@
         excluded: true,
         reason: 'Excluded (Detained)'
       },
+
       {
         id: 23,
         name: 'Loren Legarda',
@@ -266,6 +313,7 @@
         excluded: true,
         reason: 'Excluded (Medical leave abroad)'
       },
+
       {
         id: 24,
         name: 'Rodante Marcoleta',
@@ -275,268 +323,581 @@
         excluded: true,
         reason: 'Excluded (Detained)'
       }
+
     ];
 
+
+    /* ==========================================
+       VERIFIED COMMONS FILES
+    ========================================== */
+
+    const COMMONS_FILES = {
+
+      Alan_Peter_Cayetano:
+        'Alan Peter S. Cayetano, Senate portrait (20th Congress).png',
+
+      Camille_Villar:
+        'Camille A. Villar, Senate portrait 2025.png',
+
+      Bong_Go:
+        'Christopher Lawrence T. Go, Senate portrait 2025.png',
+
+      Erwin_Tulfo:
+        'Erwin T. Tulfo, Senate portrait 2025.png',
+
+      Francis_Escudero:
+        'Francis "Chiz" G. Escudero, Senate portrait 2025.png',
+
+      Francis_Pangilinan:
+        'Francis "Kiko" Pangilinan, Senate portrait 2025.png',
+
+      Imee_Marcos:
+        'Imee R. Marcos, Senate portrait 2025.png',
+
+      Jinggoy_Estrada:
+        'Jinggoy Ejercito Estrada, Senate portrait 2025.png',
+
+      Joel_Villanueva:
+        'Joel Villanueva, Senate portrait 2025.png',
+
+      JV_Ejercito:
+        'Joseph Victor "JV" G. Ejercito, Senate portrait 2025.png',
+
+      Loren_Legarda:
+        'Loren Legarda, Senate portrait 2025.png',
+
+      Lito_Lapid:
+        'Manuel "Lito" M. Lapid, Senate portrait 2025.png',
+
+      Bam_Aquino:
+        'Paolo Benigno "Bam" Aquino IV, Senate portrait 2025.png',
+
+      Mark_Villar:
+        'Mark A. Villar, Senate portrait 2025.png',
+
+      Panfilo_Lacson:
+        'Panfilo "Ping" M. Lacson, Senate portrait 2025.png',
+
+      Robin_Padilla:
+        'Robinhood C. Padilla, Senate portrait 2025.png',
+
+      Risa_Hontiveros:
+        'Risa Hontiveros, Senate portrait 2025.png',
+
+      Raffy_Tulfo:
+        'Raffy T. Tulfo, Senate portrait 2025.png',
+
+      Win_Gatchalian:
+        'Win Gatchalian, Senate portrait 2025.png',
+
+      Tito_Sotto:
+        'Vicente C. Sotto III, Senate portrait 2025.png',
+
+      Ronald_dela_Rosa:
+        'Ronald "Bato" M. dela Rosa, Senate portrait 2025.png',
+
+      Rodante_Marcoleta:
+        'Rodante D. Marcoleta, Senate portrait 2025.png'
+
+    };
+
+    // Apply verified Commons filenames
+    SENATORS.forEach(senator => {
+      if (COMMONS_FILES[senator.wiki]) {
+        senator.commonsFile = COMMONS_FILES[senator.wiki];
+      }
+    });
+
+
+    /* ==========================================
+       VOTING CONFIGURATION
+    ========================================== */
+
     const ELIGIBLE_TOTAL = 20;
-    const CONVICTION_THRESHOLD = 14; // 2/3 of 20 eligible senator-judges
+    const CONVICTION_THRESHOLD = 14;
 
-    // Vote cycle order: null (Undecided) -> 'convict' -> 'acquit' -> 'abstain' -> null
-    const VOTE_CYCLE = [null, 'convict', 'acquit', 'abstain'];
+    const VOTE_CYCLE = [
+      null,
+      'convict',
+      'acquit',
+      'abstain'
+    ];
 
-    // State map: senatorId -> null | 'convict' | 'acquit' | 'abstain'
     const votes = {};
+
     SENATORS.forEach(s => {
       if (!s.excluded) votes[s.id] = null;
     });
 
-    // Helper: Get initials for fallback SVG
+
+    /* ==========================================
+       HELPER FUNCTIONS
+    ========================================== */
+
     function getInitials(fullName) {
       const cleaned = fullName.replace(/["']/g, '').trim();
       const parts = cleaned.split(/\s+/);
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+
+      if (parts.length === 1) {
+        return parts[0].slice(0, 2).toUpperCase();
+      }
+
+      return (
+        parts[0][0] +
+        parts[parts.length - 1][0]
+      ).toUpperCase();
     }
 
-    // Helper: Sort key by last name (handles "dela Rosa", etc.)
+
     function getLastNameKey(name) {
-      const cleaned = name.replace(/\(SP\)/gi, '').replace(/["']/g, '').trim();
+      const cleaned = name
+        .replace(/\(SP\)/gi, '')
+        .replace(/["']/g, '')
+        .trim();
+
       const parts = cleaned.split(/\s+/);
-      // Keep compound surname prefixes like "dela" attached
-      if (parts.length >= 2 && parts[parts.length - 2].toLowerCase() === 'dela') {
+
+      if (
+        parts.length >= 2 &&
+        parts[parts.length - 2].toLowerCase() === 'dela'
+      ) {
         return `${parts[parts.length - 2]} ${parts[parts.length - 1]}`.toLowerCase();
       }
+
       return (parts[parts.length - 1] || '').toLowerCase();
     }
 
-    // Sort senators:
-    // 1. Eligible A-Z by last name, with SP Gatchalian last among eligible
-    // 2. Excluded A-Z by last name at the end
+
+    // Sort senators
     SENATORS.sort((a, b) => {
-      if (a.excluded !== b.excluded) return a.excluded ? 1 : -1;
+
+      if (a.excluded !== b.excluded) {
+        return a.excluded ? 1 : -1;
+      }
+
       if (!a.excluded && !b.excluded && a.lastVote !== b.lastVote) {
         return a.lastVote ? 1 : -1;
       }
-      const cmp = getLastNameKey(a.name).localeCompare(getLastNameKey(b.name));
+
+      const cmp = getLastNameKey(a.name).localeCompare(
+        getLastNameKey(b.name)
+      );
+
       return cmp !== 0 ? cmp : a.name.localeCompare(b.name);
     });
 
-    // Helper: Render fallback SVG silhouette with senator initials
+
+    /* ==========================================
+       FALLBACK AVATAR
+    ========================================== */
+
     function createFallbackAvatar(name, excluded) {
       const initials = getInitials(name);
-      const bg = excluded ? 'bg-slate-300 text-slate-600' : 'bg-slate-200 text-slate-700';
+
+      const bg = excluded
+        ? 'bg-slate-300 text-slate-600'
+        : 'bg-slate-200 text-slate-700';
+
       return `
         <div class="w-full h-full ${bg} flex flex-col items-center justify-center">
-          <svg class="w-10 h-10 sm:w-12 sm:h-12 opacity-40 mb-1" fill="currentColor" viewBox="0 0 24 24">
+
+          <svg class="w-10 h-10 sm:w-12 sm:h-12 opacity-40 mb-1"
+            fill="currentColor" viewBox="0 0 24 24">
+
             <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+
           </svg>
-          <span class="text-xs sm:text-sm font-extrabold tracking-wider opacity-75">${initials}</span>
+
+          <span class="text-xs sm:text-sm font-extrabold tracking-wider opacity-75">
+            ${initials}
+          </span>
+
         </div>
       `;
     }
 
-    // Toast notification helper
+
+    /* ==========================================
+       TOAST NOTIFICATION
+    ========================================== */
+
     let toastTimer = null;
+
     function showToast(message) {
       const toast = document.getElementById('toast');
       if (!toast) return;
+
       toast.textContent = message;
+
       toast.classList.remove('opacity-0', 'translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
+
       clearTimeout(toastTimer);
+
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-2');
       }, 2400);
     }
 
-    // Safe clipboard copy using execCommand for iframe/GitHub Pages compatibility
+
+    /* ==========================================
+       CLIPBOARD
+    ========================================== */
+
     function copyTextToClipboard(text) {
       const textarea = document.createElement('textarea');
+
       textarea.value = text;
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
+
       document.body.appendChild(textarea);
       textarea.select();
+
       try {
-        document.execCommand('copy');
-        showToast('Vote tally copied to clipboard!');
+        const successful = document.execCommand('copy');
+
+        if (successful) {
+          showToast('Vote tally copied to clipboard!');
+        } else {
+          showToast('Could not copy automatically.');
+        }
+
       } catch (e) {
         showToast('Could not copy automatically.');
       }
+
       document.body.removeChild(textarea);
     }
 
-    // Render all 24 senator cards into the grid
+
+    /* ==========================================
+       RENDER SENATOR CARDS
+    ========================================== */
+
     function renderGrid() {
       const grid = document.getElementById('senatorsGrid');
+
       if (!grid) return;
+
       grid.innerHTML = '';
 
       SENATORS.forEach(senator => {
+
         const card = document.createElement('div');
         card.dataset.id = senator.id;
 
         if (senator.excluded) {
-          card.className = 'senator-card is-excluded relative rounded-xl overflow-hidden border-2 border-dashed border-red-400 bg-slate-100 shadow-sm flex flex-col opacity-85 cursor-not-allowed';
-          card.setAttribute('aria-label', `${senator.name} - Excluded`);
+
+          card.className =
+            'senator-card is-excluded relative rounded-xl overflow-hidden border-2 border-dashed border-red-400 bg-slate-100 shadow-sm flex flex-col opacity-85 cursor-not-allowed';
+
+          card.setAttribute(
+            'aria-label',
+            `${senator.name} - Excluded`
+          );
+
           card.innerHTML = `
+
             <div class="px-2 pt-2 pb-1.5 text-center border-b border-slate-200 bg-slate-200/70">
-              <div class="text-xs sm:text-sm font-bold text-slate-700 leading-tight line-clamp-1">${senator.name}</div>
-              <div class="text-[10px] font-medium text-slate-500 truncate">${senator.party}</div>
-            </div>
-            <div class="portrait-wrap relative w-full bg-slate-200 overflow-hidden">
-              <div id="portrait-container-${senator.id}" class="w-full h-full grayscale opacity-55">
-                ${createFallbackAvatar(senator.name, true)}
+
+              <div class="text-xs sm:text-sm font-bold text-slate-700 leading-tight line-clamp-1">
+                ${senator.name}
               </div>
+
+              <div class="text-[10px] font-medium text-slate-500 truncate">
+                ${senator.party}
+              </div>
+
+            </div>
+
+            <div class="portrait-wrap relative w-full bg-slate-200 overflow-hidden">
+
+              <div id="portrait-container-${senator.id}"
+                class="w-full h-full grayscale opacity-55">
+
+                ${createFallbackAvatar(senator.name, true)}
+
+              </div>
+
               <div class="excluded-hatch absolute inset-0 pointer-events-none flex items-center justify-center p-2">
+
                 <span class="excluded-stamp bg-red-700/90 text-white text-[10px] sm:text-xs font-black uppercase px-2.5 py-1 rounded border-2 border-white">
                   Excluded
                 </span>
+
               </div>
+
             </div>
+
             <div class="px-2 py-1.5 bg-red-50 border-t border-red-200 text-center mt-auto">
-              <div class="text-[10px] font-bold text-red-700 leading-tight truncate" title="${senator.reason || 'Excluded'}">
+
+              <div class="text-[10px] font-bold text-red-700 leading-tight truncate"
+                title="${senator.reason || 'Excluded'}">
+
                 ${senator.reason || 'Excluded'}
+
               </div>
+
             </div>
+
           `;
+
         } else {
-          card.className = 'senator-card relative rounded-xl overflow-hidden border-2 border-slate-200 bg-white shadow-sm hover:shadow-md flex flex-col cursor-pointer';
+
+          card.className =
+            'senator-card relative rounded-xl overflow-hidden border-2 border-slate-200 bg-white shadow-sm hover:shadow-md flex flex-col cursor-pointer';
+
           card.setAttribute('role', 'button');
           card.setAttribute('tabindex', '0');
-          card.setAttribute('aria-label', `${senator.name} - Click to cycle vote`);
+
+          card.setAttribute(
+            'aria-label',
+            `${senator.name} - Click to cycle vote`
+          );
+
           card.innerHTML = `
+
             <div class="px-2 pt-2 pb-1.5 text-center border-b border-slate-100 bg-white flex items-center justify-between gap-1">
+
               <span class="vote-dot w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+
               <div class="min-w-0 flex-1">
-                <div class="text-xs sm:text-sm font-bold text-slate-900 leading-tight truncate">${senator.name}</div>
-                <div class="text-[10px] font-medium text-slate-500 truncate">${senator.party}</div>
+
+                <div class="text-xs sm:text-sm font-bold text-slate-900 leading-tight truncate">
+                  ${senator.name}
+                </div>
+
+                <div class="text-[10px] font-medium text-slate-500 truncate">
+                  ${senator.party}
+                </div>
+
               </div>
+
               <span class="w-2 shrink-0"></span>
+
             </div>
+
             <div class="portrait-wrap relative w-full bg-slate-200 overflow-hidden">
+
               <div id="portrait-container-${senator.id}" class="w-full h-full">
+
                 ${createFallbackAvatar(senator.name, false)}
+
               </div>
+
               <div class="vote-overlay absolute inset-0 pointer-events-none transition-colors duration-200"></div>
+
             </div>
+
             <div class="card-footer px-2 py-1.5 bg-slate-50 border-t border-slate-100 text-center mt-auto transition-colors duration-200">
+
               <span class="status-badge text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-500">
                 Undecided
               </span>
+
             </div>
+
           `;
 
-          card.addEventListener('click', () => cycleVote(senator.id));
-          card.addEventListener('keydown', (e) => {
+          card.addEventListener('click', () => {
+            cycleVote(senator.id);
+          });
+
+          card.addEventListener('keydown', e => {
+
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               cycleVote(senator.id);
             }
+
           });
+
         }
 
         grid.appendChild(card);
+
       });
     }
 
-    // Cycle an eligible senator's vote on click
+
+    /* ==========================================
+       VOTE CYCLING
+    ========================================== */
+
     function cycleVote(id) {
       const current = votes[id];
-      const nextIndex = (VOTE_CYCLE.indexOf(current) + 1) % VOTE_CYCLE.length;
+
+      const nextIndex =
+        (VOTE_CYCLE.indexOf(current) + 1) % VOTE_CYCLE.length;
+
       votes[id] = VOTE_CYCLE[nextIndex];
+
       updateCardVisual(id);
       updateTally();
     }
 
-    // Update a single senator card's visual state
+
+    /* ==========================================
+       UPDATE CARD VISUALS
+    ========================================== */
+
     function updateCardVisual(id) {
-      const card = document.querySelector(`.senator-card[data-id="${id}"]`);
+      const card = document.querySelector(
+        `.senator-card[data-id="${id}"]`
+      );
+
       if (!card) return;
 
       const vote = votes[id];
+
       const footer = card.querySelector('.card-footer');
       const badge = card.querySelector('.status-badge');
       const dot = card.querySelector('.vote-dot');
       const overlay = card.querySelector('.vote-overlay');
 
-      // Reset classes
       card.classList.remove(
-        'border-slate-200', 'border-red-600', 'border-blue-600', 'border-amber-500',
-        'ring-2', 'ring-red-200', 'ring-blue-200', 'ring-amber-200'
+        'border-slate-200',
+        'border-red-600',
+        'border-blue-600',
+        'border-amber-500',
+        'ring-2',
+        'ring-red-200',
+        'ring-blue-200',
+        'ring-amber-200'
       );
-      footer.classList.remove('bg-slate-50', 'bg-red-600', 'bg-blue-600', 'bg-amber-500');
-      badge.classList.remove('text-slate-500', 'text-white', 'text-slate-950');
-      dot.classList.remove('bg-slate-300', 'bg-red-600', 'bg-blue-600', 'bg-amber-500');
-      overlay.classList.remove('bg-red-600/15', 'bg-blue-600/15', 'bg-amber-500/15');
+
+      footer.classList.remove(
+        'bg-slate-50',
+        'bg-red-600',
+        'bg-blue-600',
+        'bg-amber-500'
+      );
+
+      badge.classList.remove(
+        'text-slate-500',
+        'text-white',
+        'text-slate-950'
+      );
+
+      dot.classList.remove(
+        'bg-slate-300',
+        'bg-red-600',
+        'bg-blue-600',
+        'bg-amber-500'
+      );
+
+      overlay.classList.remove(
+        'bg-red-600/15',
+        'bg-blue-600/15',
+        'bg-amber-500/15'
+      );
+
 
       if (vote === 'convict') {
+
         card.classList.add('border-red-600', 'ring-2', 'ring-red-200');
+
         footer.classList.add('bg-red-600');
         badge.classList.add('text-white');
+
         badge.textContent = 'CONVICT';
+
         dot.classList.add('bg-red-600');
         overlay.classList.add('bg-red-600/15');
+
       } else if (vote === 'acquit') {
+
         card.classList.add('border-blue-600', 'ring-2', 'ring-blue-200');
+
         footer.classList.add('bg-blue-600');
         badge.classList.add('text-white');
+
         badge.textContent = 'ACQUIT';
+
         dot.classList.add('bg-blue-600');
         overlay.classList.add('bg-blue-600/15');
+
       } else if (vote === 'abstain') {
+
         card.classList.add('border-amber-500', 'ring-2', 'ring-amber-200');
+
         footer.classList.add('bg-amber-500');
         badge.classList.add('text-slate-950');
+
         badge.textContent = 'ABSTAIN';
+
         dot.classList.add('bg-amber-500');
         overlay.classList.add('bg-amber-500/15');
+
       } else {
+
         card.classList.add('border-slate-200');
+
         footer.classList.add('bg-slate-50');
         badge.classList.add('text-slate-500');
+
         badge.textContent = 'Undecided';
+
         dot.classList.add('bg-slate-300');
+
       }
     }
 
-    // Update top stacked vote bar, numeric counters, and dynamic verdict banner
+
+    /* ==========================================
+       UPDATE VOTE TALLY
+    ========================================== */
+
     function updateTally() {
+
       let convict = 0;
       let acquit = 0;
       let abstain = 0;
 
       Object.values(votes).forEach(v => {
+
         if (v === 'convict') convict++;
         else if (v === 'acquit') acquit++;
         else if (v === 'abstain') abstain++;
+
       });
 
-      const undecided = ELIGIBLE_TOTAL - (convict + acquit + abstain);
+      const undecided =
+        ELIGIBLE_TOTAL - (convict + acquit + abstain);
+
       const cast = convict + acquit + abstain;
 
-      // Update numbers
+
       document.getElementById('countConvict').textContent = convict;
       document.getElementById('countAbstain').textContent = abstain;
       document.getElementById('countAcquit').textContent = acquit;
       document.getElementById('countUndecided').textContent = undecided;
+
       document.getElementById('votesCastLabel').textContent = cast;
 
-      // Calculate bar percentages (out of 20 eligible senator-judges)
+
       const convictPct = (convict / ELIGIBLE_TOTAL) * 100;
       const acquitPct = (acquit / ELIGIBLE_TOTAL) * 100;
       const abstainPct = (abstain / ELIGIBLE_TOTAL) * 100;
-      const remainingPct = Math.max(0, 100 - convictPct - acquitPct - abstainPct);
 
-      // Center Abstain by splitting remaining undecided space evenly on both sides
+      const remainingPct = Math.max(
+        0,
+        100 - convictPct - acquitPct - abstainPct
+      );
+
       const gapLeftPct = remainingPct / 2;
       const gapRightPct = remainingPct / 2;
+
 
       const barConvict = document.getElementById('barConvict');
       const barAbstain = document.getElementById('barAbstain');
       const barAcquit = document.getElementById('barAcquit');
+
       const barGapLeft = document.getElementById('barGapLeft');
       const barGapRight = document.getElementById('barGapRight');
+
 
       barConvict.style.width = `${convictPct}%`;
       barConvict.textContent = convict >= 2 ? convict : '';
@@ -551,191 +912,480 @@
       barAcquit.style.width = `${acquitPct}%`;
       barAcquit.textContent = acquit >= 2 ? acquit : '';
 
-      // Update dynamic verdict banner
+
       const banner = document.getElementById('verdictBanner');
-      banner.className = 'text-[10px] sm:text-xs font-extrabold uppercase tracking-wide px-2 py-0.5 rounded truncate';
+
+      banner.className =
+        'text-[10px] sm:text-xs font-extrabold uppercase tracking-wide px-2 py-0.5 rounded truncate';
+
 
       if (convict >= CONVICTION_THRESHOLD) {
+
         banner.classList.add('bg-red-700', 'text-white');
-        banner.textContent = `CONVICTED (${convict}/${CONVICTION_THRESHOLD})`;
+        banner.textContent =
+          `CONVICTED (${convict}/${CONVICTION_THRESHOLD})`;
+
       } else if (convict + undecided < CONVICTION_THRESHOLD) {
+
         banner.classList.add('bg-blue-700', 'text-white');
-        banner.textContent = `ACQUITTED (Max ${convict + undecided})`;
+        banner.textContent =
+          `ACQUITTED (Max ${convict + undecided})`;
+
       } else {
+
         const needed = CONVICTION_THRESHOLD - convict;
+
         banner.classList.add('bg-slate-700', 'text-slate-100');
-        banner.textContent = `${needed} More Needed to Convict`;
+        banner.textContent =
+          `${needed} More Needed to Convict`;
+
       }
     }
 
-    // Fetch official portraits online across multiple sources:
-    // 1. Direct 20th Congress Commons portrait via Special:FilePath + Commons imageinfo API
-    // 2. Wikipedia REST API summary thumbnail
-    // 3. Wikipedia MediaWiki PageImages API
-    // 4. Wikidata P18 image property
-    // 5. Generated badge portrait via ui-avatars.com if external encyclopedias are unreachable
+
+    /* ==========================================
+       IMAGE FETCHING SYSTEM
+       PRIORITY:
+       1. Wikimedia Commons
+       2. Wikipedia REST V1
+       3. Wikipedia PageImages
+       4. Wikidata P18
+       5. UI Avatars
+    ========================================== */
+
     async function fetchPortrait(senator) {
-      const container = document.getElementById(`portrait-container-${senator.id}`);
+
+      const container = document.getElementById(
+        `portrait-container-${senator.id}`
+      );
+
       if (!container) return;
 
-      const cleanName = senator.name.replace(/\(SP\)/gi, '').replace(/["']/g, '').trim();
+      const cleanName = senator.name
+        .replace(/\(SP\)/gi, '')
+        .replace(/["']/g, '')
+        .trim();
 
+
+      // Safely load an image
       const tryLoadImage = (src) => new Promise((resolve, reject) => {
-        if (!src) return reject(new Error('No src'));
+
+        if (!src) {
+          reject(new Error('No image source'));
+          return;
+        }
+
         const img = new Image();
-        img.src = src;
+
         img.alt = cleanName;
-        img.loading = 'lazy';
         img.className = 'w-full h-full object-cover object-top';
+        img.decoding = 'async';
+
+        // Register event listeners BEFORE assigning src
         img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error('Image failed to load'));
+
+        img.onerror = () => {
+          reject(new Error('Image failed to load'));
+        };
+
+        img.src = src;
+
       });
 
-      // Source 1: 20th Congress official portrait filename on Wikimedia Commons
+
+      // Display successfully loaded image
+      const displayImage = async (src) => {
+
+        const img = await tryLoadImage(src);
+
+        container.replaceChildren(img);
+
+        return true;
+
+      };
+
+
+      /* ------------------------------------------
+         SOURCE 1: WIKIMEDIA COMMONS
+         Exact Senate portrait filenames
+      ------------------------------------------ */
+
       if (senator.commonsFile) {
+
         try {
-          const commonsApiUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent('File:' + senator.commonsFile)}&prop=imageinfo&iiprop=url&iiurlwidth=480&format=json&origin=*`;
-          const cResp = await fetch(commonsApiUrl);
-          if (cResp.ok) {
-            const cData = await cResp.json();
-            const pages = cData.query && cData.query.pages ? Object.values(cData.query.pages) : [];
-            const info = pages[0] && pages[0].imageinfo && pages[0].imageinfo[0];
-            const candidateUrl = (info && (info.thumburl || info.url)) || `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(senator.commonsFile)}?width=480`;
-            const img = await tryLoadImage(candidateUrl);
-            container.innerHTML = '';
-            container.appendChild(img);
-            return;
-          }
-        } catch (err) {
-          // Try next source
-        }
-      }
 
-      // Source 2: Wikipedia REST API
-      try {
-        const restUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(senator.wiki)}`;
-        const response = await fetch(restUrl);
-        if (response.ok) {
+          const commonsApiUrl =
+            `https://commons.wikimedia.org/w/api.php?action=query` +
+            `&titles=${encodeURIComponent('File:' + senator.commonsFile)}` +
+            `&prop=imageinfo&iiprop=url&iiurlwidth=480` +
+            `&format=json&origin=*`;
+
+          const response = await fetch(commonsApiUrl);
+
+          if (!response.ok) {
+            throw new Error(`Commons API: ${response.status}`);
+          }
+
           const data = await response.json();
-          const imgSrc = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source);
+
+          const pages = Object.values(
+            data.query?.pages || {}
+          );
+
+          const info = pages[0]?.imageinfo?.[0];
+
+          const imgSrc =
+            info?.thumburl ||
+            info?.url;
+
           if (imgSrc) {
-            const img = await tryLoadImage(imgSrc);
-            container.innerHTML = '';
-            container.appendChild(img);
+
+            await displayImage(imgSrc);
+
+            console.info(
+              `[Portrait] ${cleanName}: Wikimedia Commons`
+            );
+
             return;
           }
+
+          throw new Error('Commons portrait not found');
+
+        } catch (err) {
+
+          console.warn(
+            `[Portrait] Commons failed for ${cleanName}:`,
+            err
+          );
+
         }
-      } catch (err) {
-        // Try next source
+
       }
 
-      // Source 3: MediaWiki PageImages API
+
+      /* ------------------------------------------
+         SOURCE 2: WIKIPEDIA REST API V1
+         Thumbnail first, original image second
+      ------------------------------------------ */
+
       try {
-        const mwUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(senator.wiki)}&prop=pageimages&format=json&pithumbsize=500&origin=*`;
+
+        const restUrl =
+          `https://en.wikipedia.org/api/rest_v1/page/summary/` +
+          `${encodeURIComponent(senator.wiki)}`;
+
+        const response = await fetch(restUrl, {
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`REST API: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        const imgSrc =
+          data.thumbnail?.source ||
+          data.originalimage?.source;
+
+        if (imgSrc) {
+
+          await displayImage(imgSrc);
+
+          console.info(
+            `[Portrait] ${cleanName}: Wikipedia REST V1`
+          );
+
+          return;
+        }
+
+        throw new Error('No image found in REST V1 response');
+
+      } catch (err) {
+
+        console.warn(
+          `[Portrait] REST V1 failed for ${cleanName}:`,
+          err
+        );
+
+      }
+
+
+      /* ------------------------------------------
+         SOURCE 3: WIKIPEDIA PAGEIMAGES API
+      ------------------------------------------ */
+
+      try {
+
+        const mwUrl =
+          `https://en.wikipedia.org/w/api.php?action=query` +
+          `&titles=${encodeURIComponent(senator.wiki)}` +
+          `&prop=pageimages&format=json&pithumbsize=500&origin=*`;
+
         const response = await fetch(mwUrl);
-        if (response.ok) {
-          const data = await response.json();
-          const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
-          const thumbSrc = pages[0] && pages[0].thumbnail && pages[0].thumbnail.source;
-          if (thumbSrc) {
-            const img = await tryLoadImage(thumbSrc);
-            container.innerHTML = '';
-            container.appendChild(img);
-            return;
-          }
+
+        if (!response.ok) {
+          throw new Error(`PageImages API: ${response.status}`);
         }
+
+        const data = await response.json();
+
+        const pages = Object.values(
+          data.query?.pages || {}
+        );
+
+        const imgSrc = pages[0]?.thumbnail?.source;
+
+        if (imgSrc) {
+
+          await displayImage(imgSrc);
+
+          console.info(
+            `[Portrait] ${cleanName}: Wikipedia PageImages`
+          );
+
+          return;
+        }
+
       } catch (err) {
-        // Try next source
+
+        console.warn(
+          `[Portrait] PageImages failed for ${cleanName}:`,
+          err
+        );
+
       }
 
-      // Source 4: Wikidata via Wikipedia page title -> P18 image
+
+      /* ------------------------------------------
+         SOURCE 4: WIKIDATA P18
+      ------------------------------------------ */
+
       try {
-        const wdSearchUrl = `https://www.wikidata.org/w/api.php?action=wbgetentities&sites=enwiki&titles=${encodeURIComponent(senator.wiki)}&props=claims&format=json&origin=*`;
-        const wdResp = await fetch(wdSearchUrl);
-        if (wdResp.ok) {
-          const wdData = await wdResp.json();
-          const entities = wdData.entities ? Object.values(wdData.entities) : [];
-          const p18 = entities[0]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
-          if (p18) {
-            const commonsFileUrl = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p18)}?width=480`;
-            const img = await tryLoadImage(commonsFileUrl);
-            container.innerHTML = '';
-            container.appendChild(img);
-            return;
-          }
+
+        const wdUrl =
+          `https://www.wikidata.org/w/api.php?action=wbgetentities` +
+          `&sites=enwiki&titles=${encodeURIComponent(senator.wiki)}` +
+          `&props=claims&format=json&origin=*`;
+
+        const response = await fetch(wdUrl);
+
+        if (!response.ok) {
+          throw new Error(`Wikidata API: ${response.status}`);
         }
+
+        const data = await response.json();
+
+        const entities = Object.values(
+          data.entities || {}
+        );
+
+        const p18 =
+          entities[0]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+
+        if (p18) {
+
+          const imgSrc =
+            `https://commons.wikimedia.org/wiki/Special:FilePath/` +
+            `${encodeURIComponent(p18)}?width=480`;
+
+          await displayImage(imgSrc);
+
+          console.info(
+            `[Portrait] ${cleanName}: Wikidata P18`
+          );
+
+          return;
+        }
+
       } catch (err) {
-        // Try next source
+
+        console.warn(
+          `[Portrait] Wikidata failed for ${cleanName}:`,
+          err
+        );
+
       }
 
-      // Source 5: Generated badge portrait via ui-avatars.com if external encyclopedias are unreachable
+
+      /* ------------------------------------------
+         SOURCE 5: UI AVATARS
+      ------------------------------------------ */
+
       try {
-        const bgHex = senator.excluded ? 'cbd5e1' : '1e293b';
-        const fgHex = senator.excluded ? '475569' : 'f8fafc';
-        const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(cleanName)}&size=400&background=${bgHex}&color=${fgHex}&bold=true`;
-        const img = await tryLoadImage(avatarUrl);
-        container.innerHTML = '';
-        container.appendChild(img);
+
+        const bgHex = senator.excluded
+          ? 'cbd5e1'
+          : '1e293b';
+
+        const fgHex = senator.excluded
+          ? '475569'
+          : 'f8fafc';
+
+        const avatarUrl =
+          `https://ui-avatars.com/api/?name=${encodeURIComponent(cleanName)}` +
+          `&size=400&background=${bgHex}&color=${fgHex}&bold=true`;
+
+        await displayImage(avatarUrl);
+
+        console.info(
+          `[Portrait] ${cleanName}: UI Avatars fallback`
+        );
+
+        return;
+
       } catch (err) {
-        // Keep built-in SVG fallback
+
+        console.warn(
+          `[Portrait] Avatar fallback failed for ${cleanName}:`,
+          err
+        );
+
       }
+
+
+      // All image sources failed.
+      // Keep the built-in SVG fallback.
+
+      console.error(
+        `[Portrait] No image available for ${cleanName}.`
+      );
+
     }
 
-    // Fetch portraits for all 24 senators in parallel
+
+    /* ==========================================
+       LOAD ALL SENATOR PORTRAITS
+    ========================================== */
+
     function loadAllPortraits() {
-      SENATORS.forEach(senator => fetchPortrait(senator));
+
+      SENATORS.forEach(senator => {
+        fetchPortrait(senator);
+      });
+
     }
 
-    // Reset all eligible votes
+
+    /* ==========================================
+       RESET VOTES
+    ========================================== */
+
     document.getElementById('resetBtn').addEventListener('click', () => {
+
       SENATORS.forEach(s => {
+
         if (!s.excluded) {
+
           votes[s.id] = null;
+
           updateCardVisual(s.id);
+
         }
+
       });
+
       updateTally();
+
       showToast('All votes reset to Undecided.');
+
     });
 
-    // Share / Copy formatted tally
+
+    /* ==========================================
+       SHARE VOTE TALLY
+    ========================================== */
+
     document.getElementById('copyTallyBtn').addEventListener('click', () => {
+
       const convictList = [];
       const acquitList = [];
       const abstainList = [];
 
       SENATORS.forEach(s => {
+
         if (s.excluded) return;
-        if (votes[s.id] === 'convict') convictList.push(s.name);
-        else if (votes[s.id] === 'acquit') acquitList.push(s.name);
-        else if (votes[s.id] === 'abstain') abstainList.push(s.name);
+
+        if (votes[s.id] === 'convict') {
+          convictList.push(s.name);
+        } else if (votes[s.id] === 'acquit') {
+          acquitList.push(s.name);
+        } else if (votes[s.id] === 'abstain') {
+          abstainList.push(s.name);
+        }
+
       });
 
-      const undecidedCount = ELIGIBLE_TOTAL - (convictList.length + acquitList.length + abstainList.length);
+
+      const undecidedCount =
+        ELIGIBLE_TOTAL -
+        (convictList.length + acquitList.length + abstainList.length);
+
+
       let status = 'Trial in Progress';
-      if (convictList.length >= CONVICTION_THRESHOLD) status = 'CONVICTION REACHED (14+)';
-      else if (convictList.length + undecidedCount < CONVICTION_THRESHOLD) status = 'ACQUITTED';
+
+      if (convictList.length >= CONVICTION_THRESHOLD) {
+
+        status = 'CONVICTION REACHED (14+)';
+
+      } else if (
+        convictList.length + undecidedCount < CONVICTION_THRESHOLD
+      ) {
+
+        status = 'ACQUITTED';
+
+      }
+
 
       const text = [
+
         'Sara Duterte Impeachment Trial Vote Tally (20th Congress)',
+
         `Status: ${status}`,
+
         `Convict: ${convictList.length} (14 needed)`,
+
         `Abstain: ${abstainList.length}`,
+
         `Acquit: ${acquitList.length}`,
+
         `Pending: ${undecidedCount} | Excluded: 4`,
+
         '',
-        convictList.length ? `CONVICT (${convictList.length}): ${convictList.join(', ')}` : null,
-        acquitList.length ? `ACQUIT (${acquitList.length}): ${acquitList.join(', ')}` : null,
-        abstainList.length ? `ABSTAIN (${abstainList.length}): ${abstainList.join(', ')}` : null
+
+        convictList.length
+          ? `CONVICT (${convictList.length}): ${convictList.join(', ')}`
+          : null,
+
+        acquitList.length
+          ? `ACQUIT (${acquitList.length}): ${acquitList.join(', ')}`
+          : null,
+
+        abstainList.length
+          ? `ABSTAIN (${abstainList.length}): ${abstainList.join(', ')}`
+          : null
+
       ].filter(Boolean).join('\n');
 
+
       copyTextToClipboard(text);
+
     });
 
-    // Initialize app
+
+    /* ==========================================
+       INITIALIZE APPLICATION
+    ========================================== */
+
     renderGrid();
+
     updateTally();
+
     loadAllPortraits();
+
   </script>
+
 </body>
 </html>
